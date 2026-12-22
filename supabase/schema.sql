@@ -22,13 +22,19 @@ create table if not exists public.orders (
   name text not null, phone text not null, place text not null default '',
   delivery boolean not null default false, install boolean not null default false,
   note text not null default '', items jsonb not null, total numeric(12,2) not null,
+  source text not null default 'direct', campaign text not null default '',
   status text not null default 'new' check (status in ('new','called','done','cancelled'))
 );
 create index if not exists orders_created on public.orders (created_at desc);
 
+-- Visits are only counted per day and per source. Nothing about the visitor is stored.
+create table if not exists public.visits (day date not null, source text not null, n int not null default 0, primary key (day, source));
+
+alter table public.visits enable row level security;
 alter table public.settings enable row level security;
 alter table public.orders enable row level security;
-revoke all on public.settings, public.orders from anon, authenticated;
+revoke all on public.settings, public.orders, public.visits from anon, authenticated;
+grant select on public.visits to authenticated;
 grant select on public.settings to anon, authenticated;
 grant update (data, updated_at) on public.settings to authenticated;
 grant select, delete on public.orders to authenticated;
@@ -36,14 +42,26 @@ grant update (status) on public.orders to authenticated;
 
 drop policy if exists "anyone reads settings" on public.settings;
 drop policy if exists "admin changes settings" on public.settings;
+drop policy if exists "admin reads visits" on public.visits;
 drop policy if exists "admin reads orders" on public.orders;
 drop policy if exists "admin updates orders" on public.orders;
 drop policy if exists "admin deletes orders" on public.orders;
 create policy "anyone reads settings" on public.settings for select to anon, authenticated using (true);
 create policy "admin changes settings" on public.settings for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "admin reads visits" on public.visits for select to authenticated using ((select private.is_admin()));
 create policy "admin reads orders" on public.orders for select to authenticated using ((select private.is_admin()));
 create policy "admin updates orders" on public.orders for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy "admin deletes orders" on public.orders for delete to authenticated using ((select private.is_admin()));
+
+create or replace function private.clean_source(t text) returns text language sql immutable set search_path = '' as $$
+  select case when lower(t) in ('facebook','instagram','tiktok','google','whatsapp','direct') then lower(t) else 'other' end;
+$$;
+create or replace function public.log_visit(src text) returns void language sql security definer set search_path = '' as $$
+  insert into public.visits as v (day, source, n) values ((now() at time zone 'Asia/Tbilisi')::date, private.clean_source(src), 1)
+  on conflict (day, source) do update set n = v.n + 1 where v.n < 1000000;
+$$;
+revoke all on function private.clean_source(text), public.log_visit(text) from public;
+grant execute on function public.log_visit(text) to anon, authenticated;
 
 -- The only way to add an order. Names and prices come from the settings, never from the visitor.
 create or replace function public.place_order(p jsonb) returns bigint
@@ -65,12 +83,37 @@ begin
     lines := lines || jsonb_build_object('name', x ->> 'ka', 'size', x ->> 'size', 'price', (x ->> 'price')::numeric, 'qty', q);
     sum_ := sum_ + (x ->> 'price')::numeric * q;
   end loop;
-  insert into public.orders (name, phone, place, delivery, install, note, items, total)
-  values (v_name, v_phone, v_place, coalesce((p ->> 'delivery')::boolean, false), coalesce((p ->> 'install')::boolean, false), v_note, lines, sum_) returning id into new_id;
+  insert into public.orders (name, phone, place, delivery, install, note, items, total, source, campaign)
+  values (v_name, v_phone, v_place, coalesce((p ->> 'delivery')::boolean, false), coalesce((p ->> 'install')::boolean, false), v_note, lines, sum_, private.clean_source(coalesce(p ->> 'source', 'direct')), left(regexp_replace(coalesce(p ->> 'campaign', ''), '[^[:alnum:] _.-]', '', 'g'), 60)) returning id into new_id;
   return new_id;
 end $$;
 revoke all on function public.place_order(jsonb) from public;
 grant execute on function public.place_order(jsonb) to anon, authenticated;
+
+-- Sends each new order to the owner's WhatsApp through the WhatsApp Cloud API.
+-- Needs three secrets in Supabase Vault: whatsapp_token, whatsapp_phone_id, whatsapp_to. Without them it does nothing.
+-- Needs an approved template "new_order" (language ka) with six body variables: order, name, phone, products, total, place.
+create extension if not exists pg_net;
+create or replace function private.notify_whatsapp() returns trigger language plpgsql security definer set search_path = '' as $$
+declare tok text; pid text; dest text; list text;
+begin
+  select max(decrypted_secret) filter (where name = 'whatsapp_token'), max(decrypted_secret) filter (where name = 'whatsapp_phone_id'), max(decrypted_secret) filter (where name = 'whatsapp_to')
+    into tok, pid, dest from vault.decrypted_secrets;
+  if tok is null or pid is null or dest is null then return new; end if;
+  select string_agg((x ->> 'name') || ' × ' || (x ->> 'qty'), ', ') into list from jsonb_array_elements(new.items) x;
+  perform net.http_post(
+    url := 'https://graph.facebook.com/v23.0/' || trim(pid) || '/messages',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || trim(tok)),
+    body := jsonb_build_object('messaging_product', 'whatsapp', 'to', regexp_replace(dest, '[^0-9]', '', 'g'), 'type', 'template', 'template', jsonb_build_object(
+      'name', 'new_order', 'language', jsonb_build_object('code', 'ka'), 'components', jsonb_build_array(jsonb_build_object('type', 'body', 'parameters', (
+        select jsonb_agg(jsonb_build_object('type', 'text', 'text', left(regexp_replace(coalesce(nullif(v, ''), '-'), '\s+', ' ', 'g'), 600)) order by o)
+        from unnest(array[new.id::text, new.name, new.phone, list, new.total::text || ' ₾', new.place]) with ordinality as a(v, o)))))));
+  return new;
+exception when others then return new; -- a failed message must never lose an order
+end $$;
+revoke all on function private.notify_whatsapp() from public;
+drop trigger if exists order_whatsapp on public.orders;
+create trigger order_whatsapp after insert on public.orders for each row execute function private.notify_whatsapp();
 
 insert into public.settings (id, data) values (1, '{"phone":"","whatsapp":"","pixel":"","extra":[],"products":[
  {"ka":"ღობის ფილა","en":"Fence panel","size":"6.00 × 2.00 × 0.08","price":490},
