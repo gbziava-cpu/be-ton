@@ -5,8 +5,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&display=swap">
 <style>
-:root{color-scheme:light;--bg:#F6F5F0;--ink:#1F1F1F;--mid:#5b5a55;--line:#d5d3cb}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+:root{--z:1;--hh:calc(64px * var(--z));color-scheme:light;--bg:#F6F5F0;--ink:#1F1F1F;--mid:#5b5a55;--line:#d5d3cb}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(min-width:1800px) and (min-height:900px){:root{--z:1.2}}@media(min-width:2400px) and (min-height:1000px){:root{--z:1.35}}@media(min-width:2400px) and (min-height:1300px){:root{--z:1.6}}@media(min-width:3400px) and (min-height:1800px){:root{--z:2.3}}
+header,.scene>div>div,.ft,.eye,.solid .in,footer .in,#bar{zoom:var(--z)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Georgian","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol{margin:0}h1,h2{font-weight:800;line-height:1.12;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(29px,3.5vw,46px)}h2{font-size:clamp(28px,3.6vw,46px)}
@@ -15,36 +17,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{position:fixed;inset:0 0 auto;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(5vw,16px);background:var(--bg);transition:background .25s,color .25s}header.over{background:none;color:#F7F5EF}header.over .btn{background:#F7F5EF;color:#1F1F1F}
+header{position:fixed;inset:0 0 auto;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(calc(5vw / var(--z)),16px,env(safe-area-inset-left));background:var(--bg);transition:background .25s,color .25s}header.over{background:none;color:#F7F5EF}header.over .btn{background:#F7F5EF;color:#1F1F1F}
 header svg{height:24px;width:auto;display:block}header>a:first-child{margin-right:auto;color:inherit}
-header .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}@media(max-width:480px){header{gap:4px}header svg{height:20px}header .btn{padding:0 14px}}
+header .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}@media(max-width:480px){header{gap:4px}header svg{height:20px}header .btn{padding:0 14px}}@media(max-width:340px){header{padding:0 12px}header svg{height:16px}header .btn{padding:0 11px;font-size:14px}}
 #lang{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#stage{position:fixed;left:0;top:var(--hh);width:100%;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));z-index:0}
 .scene{position:relative;z-index:1;height:180vh;height:180svh;pointer-events:none}
-.scene>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:64px max(5vw,16px) 0}
+.scene>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:var(--hh) max(5vw,16px,env(safe-area-inset-left)) 0}
 .scene>div>div{width:min(40%,500px);pointer-events:auto}
 .scene p{margin-top:18px;color:var(--mid);max-width:44ch}
 .scene ul{margin-top:22px;padding:0;list-style:none}.scene li{padding:10px 0;border-top:1px solid var(--line);font-weight:600}
-.scene ul.pr{grid-template-columns:minmax(0,1fr)}.pr li{display:flex;justify-content:space-between;gap:16px}.pr b{white-space:nowrap;font-weight:800}
+.scene ul.pr{grid-template-columns:minmax(0,1fr)}.pr li{display:flex;justify-content:space-between;gap:16px}.pr b{flex:none;white-space:nowrap;font-weight:800}
 .scene .btn{margin-top:28px}
 .scene:last-of-type{height:150vh;height:150svh}
-@media(max-width:760px){.scene>div{align-items:flex-end;padding-bottom:26px}.scene>div>div{width:100%;background:var(--bg);box-shadow:0 0 0 26px var(--bg);clip-path:inset(-14px -26px -26px)}.scene p{margin-top:10px;font-size:16px;line-height:1.45}.scene ul{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.scene li{padding:7px 0;font-size:15px}.scene .btn{margin-top:18px;width:100%}}
+@media(max-width:1100px) and (max-aspect-ratio:1/1){.scene>div{align-items:flex-end;padding-bottom:max(26px,4svh)}.scene>div>div{width:100%;background:var(--bg);box-shadow:0 0 0 26px var(--bg);clip-path:inset(-14px -26px -26px)}.scene h2{font-size:clamp(26px,5.2vw,48px)}.scene p{margin-top:10px;font-size:clamp(16px,2.3vw,20px);line-height:1.45;max-width:60ch}.scene ul{margin-top:12px}.scene li{padding:clamp(7px,1vh,13px) 0;font-size:clamp(15px,2.2vw,19px)}.scene .btn{margin-top:18px;width:100%}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.scene h2{font-size:clamp(21px,6.6vh,30px)}.scene p{margin-top:8px;font-size:15px;line-height:1.4}.scene ul{margin-top:10px}.scene li{padding:5px 0;font-size:14px}.scene .btn{margin-top:14px;min-height:46px}}
 </style>
 <header class="over"><a href="#top" aria-label="BE-TON"><svg role="img" aria-label="BE-TON" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 693.8629179331307 106"><g transform="translate(0 0) scale(0.31003) translate(-482 -173)"><path fill="currentColor" d="M495 173H753A13 13 0 0 1 766 186V253A13 13 0 0 1 753 266H495A13 13 0 0 1 482 253V186A13 13 0 0 1 495 173Z"/><path fill="currentColor" d="M495 291H753A13 13 0 0 1 766 304V371A13 13 0 0 1 753 384H495A13 13 0 0 1 482 371V304A13 13 0 0 1 495 291Z"/><path fill="currentColor" d="M495 409H753A13 13 0 0 1 766 422V489A13 13 0 0 1 753 502H495A13 13 0 0 1 482 489V422A13 13 0 0 1 495 409Z"/></g><g transform="translate(-215.54 -555)"><path fill="currentColor" d="M339.59 657V555H389.43Q408.66 555 418.35 562.29Q428.04 569.57 428.04 581.52Q428.04 589.53 424.11 595.44Q420.17 601.34 413.32 604.54Q406.48 607.75 397.59 607.75L400.36 601.77Q409.97 601.77 417.4 604.91Q424.84 608.04 428.99 614.16Q433.14 620.28 433.14 629.17Q433.14 642.28 422.8 649.64Q412.45 657 392.34 657ZM363.05 639.22H390.59Q399.77 639.22 404.51 636.24Q409.24 633.25 409.24 626.69Q409.24 620.28 404.51 617.15Q399.77 614.01 390.59 614.01H361.3V596.82H386.51Q395.11 596.82 399.7 593.83Q404.29 590.85 404.29 584.73Q404.29 578.75 399.7 575.76Q395.11 572.78 386.51 572.78H363.05Z"/><path fill="currentColor" d="M448.14 657V555H525.22V573.94H471.6V638.06H527.12V657ZM469.85 614.45V596.09H518.96V614.45Z"/><path fill="currentColor" d="M540.12 625.09V606.87H581.36V625.09Z"/><path fill="currentColor" d="M627 657V574.23H594.36V555H683.24V574.23H650.6V657Z"/><path fill="currentColor" d="M744.2 658.75Q732.1 658.75 721.83 654.81Q711.56 650.88 704.05 643.74Q696.55 636.6 692.39 626.98Q688.24 617.37 688.24 606Q688.24 594.63 692.39 585.02Q696.55 575.4 704.12 568.26Q711.7 561.12 721.9 557.19Q732.1 553.25 744.05 553.25Q756.14 553.25 766.27 557.19Q776.4 561.12 783.9 568.26Q791.41 575.4 795.63 584.94Q799.86 594.49 799.86 606Q799.86 617.37 795.63 627.06Q791.41 636.75 783.9 643.81Q776.4 650.88 766.27 654.81Q756.14 658.75 744.2 658.75ZM744.05 638.64Q750.9 638.64 756.65 636.31Q762.41 633.98 766.78 629.61Q771.15 625.23 773.56 619.26Q775.96 613.29 775.96 606Q775.96 598.71 773.56 592.74Q771.15 586.77 766.85 582.39Q762.56 578.02 756.73 575.69Q750.9 573.36 744.05 573.36Q737.2 573.36 731.45 575.69Q725.69 578.02 721.32 582.39Q716.95 586.77 714.54 592.74Q712.14 598.71 712.14 606Q712.14 613.14 714.54 619.19Q716.95 625.23 721.25 629.61Q725.54 633.98 731.37 636.31Q737.2 638.64 744.05 638.64Z"/><path fill="currentColor" d="M814.86 657V555H834.38L894.56 628.44H885.09V555H908.41V657H889.03L828.7 583.56H838.17V657Z"/></g></svg></a><button id="lang" type="button" aria-label="Switch to English">EN</button><a class="btn" href="#prices" data-en="Prices">ფასები</a></header>
 <canvas id="stage" aria-hidden="true"></canvas>
 <main>
 <style>
-.hero{position:relative;z-index:3;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#141516;color:#F7F5EF;--cream:#F7F5EF}
+.hero{position:relative;z-index:3;height:100vh;height:100svh;min-height:300px;overflow:hidden;background:#141516;color:#F7F5EF;--cream:#F7F5EF}
 #road{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.34) 34%,rgba(0,0,0,0) 46%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.3) 100%)}
-.hs{position:absolute;inset:0;display:grid;grid-template-columns:1fr var(--rail) 1fr;grid-template-rows:auto auto 1fr auto;padding:clamp(76px,11vh,104px) max(4vw,16px) clamp(28px,7vh,72px);--cover:max(100vw / 1280,100svh / 800);--rail:calc(var(--cover) * 236)}
+.hs{position:absolute;inset:0;display:grid;grid-template-columns:1fr var(--rail) 1fr;grid-template-rows:auto auto 1fr auto;padding:max(calc(var(--hh) + 10px),11vh) max(4vw,16px) clamp(28px,7vh,72px);--cover:max(100svh / 800,min(100vw / 1280,100svh / 620));--rail:calc(var(--cover) * 236)}
 .eye{grid-area:1/1/2/-1;margin:0 0 14px;text-align:center;font-size:clamp(13px,1.9vh,17px);font-weight:600}
-.hs h1{grid-area:2/1/3/-1;margin:0;text-align:center;text-transform:uppercase;font-stretch:62.5%;font-weight:900;font-size:min(9.4vh,12.4vw,104px);line-height:.98;color:var(--cream);text-shadow:0 12px 36px rgba(0,0,0,.6)}
+.hs h1{grid-area:2/1/3/-1;margin:0;text-align:center;text-transform:uppercase;font-stretch:62.5%;font-weight:900;font-size:min(9.4vh,12.4vw);line-height:.98;color:var(--cream);text-shadow:0 12px 36px rgba(0,0,0,.6)}
 .hs h1 span{display:block;white-space:nowrap}
 .ft{text-shadow:0 1px 6px rgba(0,0,0,.6)}.ft svg{width:44px;height:44px;display:block;margin-bottom:14px}
 .ft h2{font-size:clamp(20px,2.9vh,28px);font-stretch:75%;text-transform:uppercase;line-height:1.12}.ft p{margin-top:10px;font-size:16px;line-height:1.45;max-width:31ch;color:rgba(255,255,255,.88)}
 .fl{grid-area:4/1/5/2;text-align:right;padding-right:14px}.fl svg,.fl p{margin-left:auto}.fr{grid-area:4/3/5/4;padding-left:14px}
-@media(max-width:760px){.hs{grid-template-columns:1fr 1fr;padding-bottom:26px}.hs h1{font-size:min(8.6vh,13.6vw)}.fl{grid-area:4/1/5/2;padding-right:9px}.fr{grid-area:4/2/5/3;padding-left:9px}.ft svg{width:34px;height:34px;margin-bottom:8px}.ft h2{font-size:17px}.ft p{font-size:14px;line-height:1.4;margin-top:6px}.tint{background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.3) 38%,rgba(0,0,0,0) 50%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.82) 80%,rgba(0,0,0,.88) 100%)}}
+@media(max-width:760px) and (max-aspect-ratio:1/1){.hs{grid-template-columns:1fr 1fr;padding-bottom:26px}.hs h1{font-size:min(8.6vh,13.6vw)}.fl{grid-area:4/1/5/2;padding-right:9px}.fr{grid-area:4/2/5/3;padding-left:9px}.ft svg{width:34px;height:34px;margin-bottom:8px}.ft h2{font-size:17px}.ft p{font-size:14px;line-height:1.4;margin-top:6px}.tint{background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.3) 38%,rgba(0,0,0,0) 50%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.82) 80%,rgba(0,0,0,.88) 100%)}}
+@media(max-width:340px){.ft h2{font-size:15px}.ft p{font-size:12.5px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.hs{padding:58px max(4vw,16px,env(safe-area-inset-left)) 14px}.eye{display:none}.hs h1{font-size:min(10.4vh,9vw)}.ft svg{width:28px;height:28px;margin-bottom:6px}.ft h2{font-size:16px}.ft p{font-size:13px;line-height:1.35;margin-top:4px;max-width:27ch}}
 @media(prefers-reduced-motion:no-preference){.eye{animation:riseIn .55s cubic-bezier(.33,.9,.35,1) .15s both}.hs h1 span{animation:lineIn .9s cubic-bezier(.16,1,.3,1) both}.hs h1 span:nth-child(1){animation-delay:.28s}.hs h1 span:nth-child(2){animation-delay:.37s}.hs h1 span:nth-child(3){animation-delay:.46s}.hs h1 span:nth-child(4){animation-delay:.55s}.fl{animation:inL .75s cubic-bezier(.16,1,.3,1) .82s both}.fr{animation:inR .75s cubic-bezier(.16,1,.3,1) .9s both}}
 @keyframes riseIn{from{opacity:0;transform:translateY(6px)}}
 @keyframes lineIn{0%{opacity:0;transform:translateY(.26em);clip-path:inset(100% -30% 0% -30%)}35%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(-80% -30% -100% -30%)}}
@@ -63,26 +68,26 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}@me
 <section class="scene" id="fence"><div><div>
 <h2 data-en="A complete fence from one place">სრული ღობე ერთი ადგილიდან</h2>
 <p data-en="The panel stands on the base block, between two posts.">ფილა საძირე ბლოკზე დგას, ორ ბოძს შორის.</p>
-<ul class="pr"><li><span data-en="Panel, 6.00 × 2.00 m">ფილა, 6.00 × 2.00 მ</span><b>481 ₾</b></li><li><span data-en="Side post, 3.50 m">გვერდის ბოძი, 3.50 მ</span><b>212 ₾</b></li><li><span data-en="Base block, 6.00 m">საძირე ბლოკი, 6.00 მ</span><b>322 ₾</b></li></ul></div></div></section>
+<ul class="pr"><li><span data-en="Panel, 6.00 × 2.00 m">ფილა, 6.00 × 2.00 მ</span><b>481 ₾</b></li><li><span data-en="Side post, 3.50 m">გვერდის ბოძი, 3.50 მ</span><b>212 ₾</b></li><li><span data-en="Base block, 6.00 m">საძირე ბლოკი, 6.00 მ</span><b>322 ₾</b></li></ul></div></div></section>
 <section class="scene" id="drainage"><div><div>
 <h2 data-en="Give the water a way out">წყალს გზა მიეცით</h2>
 <p data-en="Concrete drainage channels with covers. Water runs below, and you walk on top.">ბეტონის სანიაღვრე არხები სახურავით. წყალი ქვემოთ მიედინება, თქვენ კი ზემოდან გადადიხართ.</p>
-<ul class="pr"><li><span data-en="Channel, 2.00 × 0.40 × 0.50 m">არხი, 2.00 × 0.40 × 0.50 მ</span><b>196 ₾</b></li><li><span data-en="Cover, 2.00 m">სახურავი, 2.00 მ</span><b>146 ₾</b></li></ul></div></div></section>
+<ul class="pr"><li><span data-en="Channel, 2.00 × 0.40 × 0.50 m">არხი, 2.00 × 0.40 × 0.50 მ</span><b>196 ₾</b></li><li><span data-en="Cover, 2.00 m">სახურავი, 2.00 მ</span><b>146 ₾</b></li></ul></div></div></section>
 <section class="scene" id="blocks"><div><div>
 <h2 data-en="Plinth blocks that hold the weight">ცოკოლის ბლოკი, მტკიცე საფუძველი</h2>
 <p data-en="A heavy block for the base of a wall or fence.">მძიმე ბლოკი კედლის ან ღობის ძირისთვის.</p>
-<ul class="pr"><li><span data-en="Plinth block, 2.40 × 0.40 × 0.60 m">ცოკოლის ბლოკი, 2.40 × 0.40 × 0.60 მ</span><b>244 ₾</b></li></ul></div></div></section>
+<ul class="pr"><li><span data-en="Block, 2.40 × 0.40 × 0.60 m">ბლოკი, 2.40 × 0.40 × 0.60 მ</span><b>244 ₾</b></li></ul></div></div></section>
 <style>
 .solid{position:relative;z-index:2;padding:clamp(56px,8vw,110px) max(5vw,16px)}
 .dark{background:var(--ink);color:var(--bg)}.light{background:var(--bg)}
 .in{max-width:1240px;margin:auto}
 .steps{list-style:none;padding:0;margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.steps li{background:var(--bg);color:var(--ink);border-radius:12px;padding:28px 26px 32px}.steps h3{font-size:24px;line-height:1.2}.steps p{margin-top:10px;color:var(--mid)}
+.steps li{background:var(--bg);color:var(--ink);border-radius:12px;padding:28px clamp(18px,2.2vw,26px) 32px}.steps h3{font-size:clamp(19px,2.5vw,24px);line-height:1.2}.steps p{margin-top:10px;color:var(--mid)}
 @media(min-width:761px){.steps li:nth-child(2){margin-top:36px}.steps li:nth-child(3){margin-top:72px}}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 <style>
-#prices .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+#prices .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 #prices .top p{margin-top:14px;color:var(--mid);max-width:52ch}
 .calc{background:var(--ink);color:var(--bg);border-radius:12px;padding:clamp(20px,3vw,32px)}.calc h3{font-size:22px}
 .calc .row{display:grid;grid-template-columns:minmax(0,260px);gap:12px;margin-top:16px}
@@ -114,7 +119,7 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:52px;padding:12
 .tel{margin-top:26px;padding-top:20px;border-top:1px solid #c4c1b6}.tel b{display:block;font-size:26px}
 .tel small{font-size:14px;color:var(--mid)}
 @media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}.msg .btn{width:100%}}
-footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding:48px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}footer svg{height:30px;width:auto;margin-right:auto}footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding:48px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}footer svg{height:30px;width:auto;margin-right:auto}footer .by{flex-basis:100%;border-top:1px solid #45443f;padding-top:14px;font-size:15px;color:#cfcdc5}footer .by a{color:#F7F5EF;font-weight:600;text-decoration:underline;text-underline-offset:4px}footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 </style>
 <section class="solid light" id="contact"><div class="in"><div><h2 data-en="Send your request">გამოგვიგზავნეთ მოთხოვნა</h2>
 <form id="f"><label><span data-en="Village or city">სოფელი ან ქალაქი</span><input id="place" type="text" placeholder="მუხრანი"></label>
@@ -125,7 +130,7 @@ footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding
 <button class="btn" id="copy" type="button" data-en="Copy message">შეტყობინების კოპირება</button>
 <!-- phone: add <div class="tel"><span>დარეკეთ</span><b>+995 ...</b></div> here --></div></div></section>
 </main>
-<footer><div class="in"><svg role="img" aria-label="BE-TON" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 693.8629179331307 106"><g transform="translate(0 0) scale(0.31003) translate(-482 -173)"><path fill="currentColor" d="M495 173H753A13 13 0 0 1 766 186V253A13 13 0 0 1 753 266H495A13 13 0 0 1 482 253V186A13 13 0 0 1 495 173Z"/><path fill="currentColor" d="M495 291H753A13 13 0 0 1 766 304V371A13 13 0 0 1 753 384H495A13 13 0 0 1 482 371V304A13 13 0 0 1 495 291Z"/><path fill="currentColor" d="M495 409H753A13 13 0 0 1 766 422V489A13 13 0 0 1 753 502H495A13 13 0 0 1 482 489V422A13 13 0 0 1 495 409Z"/></g><g transform="translate(-215.54 -555)"><path fill="currentColor" d="M339.59 657V555H389.43Q408.66 555 418.35 562.29Q428.04 569.57 428.04 581.52Q428.04 589.53 424.11 595.44Q420.17 601.34 413.32 604.54Q406.48 607.75 397.59 607.75L400.36 601.77Q409.97 601.77 417.4 604.91Q424.84 608.04 428.99 614.16Q433.14 620.28 433.14 629.17Q433.14 642.28 422.8 649.64Q412.45 657 392.34 657ZM363.05 639.22H390.59Q399.77 639.22 404.51 636.24Q409.24 633.25 409.24 626.69Q409.24 620.28 404.51 617.15Q399.77 614.01 390.59 614.01H361.3V596.82H386.51Q395.11 596.82 399.7 593.83Q404.29 590.85 404.29 584.73Q404.29 578.75 399.7 575.76Q395.11 572.78 386.51 572.78H363.05Z"/><path fill="currentColor" d="M448.14 657V555H525.22V573.94H471.6V638.06H527.12V657ZM469.85 614.45V596.09H518.96V614.45Z"/><path fill="currentColor" d="M540.12 625.09V606.87H581.36V625.09Z"/><path fill="currentColor" d="M627 657V574.23H594.36V555H683.24V574.23H650.6V657Z"/><path fill="currentColor" d="M744.2 658.75Q732.1 658.75 721.83 654.81Q711.56 650.88 704.05 643.74Q696.55 636.6 692.39 626.98Q688.24 617.37 688.24 606Q688.24 594.63 692.39 585.02Q696.55 575.4 704.12 568.26Q711.7 561.12 721.9 557.19Q732.1 553.25 744.05 553.25Q756.14 553.25 766.27 557.19Q776.4 561.12 783.9 568.26Q791.41 575.4 795.63 584.94Q799.86 594.49 799.86 606Q799.86 617.37 795.63 627.06Q791.41 636.75 783.9 643.81Q776.4 650.88 766.27 654.81Q756.14 658.75 744.2 658.75ZM744.05 638.64Q750.9 638.64 756.65 636.31Q762.41 633.98 766.78 629.61Q771.15 625.23 773.56 619.26Q775.96 613.29 775.96 606Q775.96 598.71 773.56 592.74Q771.15 586.77 766.85 582.39Q762.56 578.02 756.73 575.69Q750.9 573.36 744.05 573.36Q737.2 573.36 731.45 575.69Q725.69 578.02 721.32 582.39Q716.95 586.77 714.54 592.74Q712.14 598.71 712.14 606Q712.14 613.14 714.54 619.19Q716.95 625.23 721.25 629.61Q725.54 633.98 731.37 636.31Q737.2 638.64 744.05 638.64Z"/><path fill="currentColor" d="M814.86 657V555H834.38L894.56 628.44H885.09V555H908.41V657H889.03L828.7 583.56H838.17V657Z"/></g></svg><a href="#fence" data-en="Fences">ღობეები</a><a href="#drainage" data-en="Drainage">არხები</a><a href="#blocks" data-en="Blocks">ბლოკები</a><a href="#prices" data-en="Prices">ფასები</a><span data-en="Mukhran, Georgia">მუხრანი, საქართველო</span></div></footer>
+<footer><div class="in"><svg role="img" aria-label="BE-TON" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 693.8629179331307 106"><g transform="translate(0 0) scale(0.31003) translate(-482 -173)"><path fill="currentColor" d="M495 173H753A13 13 0 0 1 766 186V253A13 13 0 0 1 753 266H495A13 13 0 0 1 482 253V186A13 13 0 0 1 495 173Z"/><path fill="currentColor" d="M495 291H753A13 13 0 0 1 766 304V371A13 13 0 0 1 753 384H495A13 13 0 0 1 482 371V304A13 13 0 0 1 495 291Z"/><path fill="currentColor" d="M495 409H753A13 13 0 0 1 766 422V489A13 13 0 0 1 753 502H495A13 13 0 0 1 482 489V422A13 13 0 0 1 495 409Z"/></g><g transform="translate(-215.54 -555)"><path fill="currentColor" d="M339.59 657V555H389.43Q408.66 555 418.35 562.29Q428.04 569.57 428.04 581.52Q428.04 589.53 424.11 595.44Q420.17 601.34 413.32 604.54Q406.48 607.75 397.59 607.75L400.36 601.77Q409.97 601.77 417.4 604.91Q424.84 608.04 428.99 614.16Q433.14 620.28 433.14 629.17Q433.14 642.28 422.8 649.64Q412.45 657 392.34 657ZM363.05 639.22H390.59Q399.77 639.22 404.51 636.24Q409.24 633.25 409.24 626.69Q409.24 620.28 404.51 617.15Q399.77 614.01 390.59 614.01H361.3V596.82H386.51Q395.11 596.82 399.7 593.83Q404.29 590.85 404.29 584.73Q404.29 578.75 399.7 575.76Q395.11 572.78 386.51 572.78H363.05Z"/><path fill="currentColor" d="M448.14 657V555H525.22V573.94H471.6V638.06H527.12V657ZM469.85 614.45V596.09H518.96V614.45Z"/><path fill="currentColor" d="M540.12 625.09V606.87H581.36V625.09Z"/><path fill="currentColor" d="M627 657V574.23H594.36V555H683.24V574.23H650.6V657Z"/><path fill="currentColor" d="M744.2 658.75Q732.1 658.75 721.83 654.81Q711.56 650.88 704.05 643.74Q696.55 636.6 692.39 626.98Q688.24 617.37 688.24 606Q688.24 594.63 692.39 585.02Q696.55 575.4 704.12 568.26Q711.7 561.12 721.9 557.19Q732.1 553.25 744.05 553.25Q756.14 553.25 766.27 557.19Q776.4 561.12 783.9 568.26Q791.41 575.4 795.63 584.94Q799.86 594.49 799.86 606Q799.86 617.37 795.63 627.06Q791.41 636.75 783.9 643.81Q776.4 650.88 766.27 654.81Q756.14 658.75 744.2 658.75ZM744.05 638.64Q750.9 638.64 756.65 636.31Q762.41 633.98 766.78 629.61Q771.15 625.23 773.56 619.26Q775.96 613.29 775.96 606Q775.96 598.71 773.56 592.74Q771.15 586.77 766.85 582.39Q762.56 578.02 756.73 575.69Q750.9 573.36 744.05 573.36Q737.2 573.36 731.45 575.69Q725.69 578.02 721.32 582.39Q716.95 586.77 714.54 592.74Q712.14 598.71 712.14 606Q712.14 613.14 714.54 619.19Q716.95 625.23 721.25 629.61Q725.54 633.98 731.37 636.31Q737.2 638.64 744.05 638.64Z"/><path fill="currentColor" d="M814.86 657V555H834.38L894.56 628.44H885.09V555H908.41V657H889.03L828.7 583.56H838.17V657Z"/></g></svg><a href="#fence" data-en="Fences">ღობეები</a><a href="#drainage" data-en="Drainage">არხები</a><a href="#blocks" data-en="Blocks">ბლოკები</a><a href="#prices" data-en="Prices">ფასები</a><span data-en="Mukhran, Georgia">მუხრანი, საქართველო</span><p class="by"><span data-en="Website by">საიტი შექმნა:</span> <a href="https://studio.brantsy.com" target="_blank" rel="noopener">Brantsy Studio</a></p></div></footer>
 <script>{
 // price list: [group ka, group en, [[name ka, name en, [[size, price], ...]], ...]]
 const DATA=[
@@ -198,13 +203,13 @@ const goal=()=>{let y=scrollY,p=0;for(let i=0;i<3;i++){const s=secs[i],f=(y-s.of
 const pose=()=>{const i=Math.min(2,Math.floor(cur)),f=cur-i;skin.color.lerpColors(K0,K1,E(cur*1.4-.2));
 for(const q of parts){const t=E((f-q.o)/.6),a=q.k[i],b=q.k[i+1];let dy=0;if(q.intro!=null&&i==0)dy=(1-drop((intro-q.intro)/.75))*8*(1-t);
 const arc=Math.sin(t*Math.PI)*.5;q.e.position.set(mix(a.p[0],b.p[0],t),mix(a.p[1],b.p[1],t)+dy+arc,mix(a.p[2],b.p[2],t));q.e.scale.set(mix(a.s[0],b.s[0],t),mix(a.s[1],b.s[1],t),mix(a.s[2],b.s[2],t));q.e.visible=q.e.scale.x>.01}
-const t=E(f),m=V0[i].map((v,j)=>mix(v,V0[i+1][j],t)),k=2*Math.tan(cam.fov*Math.PI/360),rw=phone?.94:.56,rh=phone?.45:.78,d=Math.max(m[0]/(k*cam.aspect*rw),m[1]/(k*rh));
+const t=E(f),m=V0[i].map((v,j)=>mix(v,V0[i+1][j],t)),k=2*Math.tan(cam.fov*Math.PI/360),rw=phone?.94:.56,rh=phone?.47:.84,d=Math.max(m[0]/(k*cam.aspect*rw),m[1]/(k*rh));
 world.rotation.y=m[3]+px*.12;const l=m[4]+py*.05;cam.position.set(0,m[2]+Math.sin(l)*d,Math.cos(l)*d);cam.lookAt(0,m[2],0);R.render(scene,cam)};
 const wake=()=>{if(!raf){t0=0;raf=requestAnimationFrame(tick)}};
 const tick=t=>{raf=0;const dt=Math.min(.05,t0?(t-t0)/1000:.016);t0=t;if(scrollY>secs[3].offsetTop+secs[3].offsetHeight&&!first)return;if(scrollY<innerHeight*.02&&!first&&cur==0)return;first=false;
 if(intro<0&&scrollY>innerHeight*.35)intro=0;if(intro>=0&&intro<3)intro+=dt;const e=still?1:1-Math.exp(-dt*9);cur+=(tgt-cur)*e;px+=(mx-px)*e*.6;py+=(my-py)*e*.6;if(Math.abs(tgt-cur)<.0004)cur=tgt;pose();
 if((intro>=0&&intro<3)||cur!=tgt||Math.abs(mx-px)+Math.abs(my-py)>.002)raf=requestAnimationFrame(tick)};
-const size=()=>{const W2=cv.clientWidth,H2=cv.clientHeight;if(W2==w&&H2==h)return;w=W2;h=H2;phone=w<=760;R.setPixelRatio(Math.min(devicePixelRatio,phone?1.75:2));R.setSize(w,h,false);cam.aspect=w/h;const ox=phone?0:-w*.2,oy=phone?h*.165:-h*.02;cam.setViewOffset(w,h,ox,oy,w,h);goal();wake()};
+const size=()=>{const W2=cv.clientWidth,H2=cv.clientHeight;if(W2==w&&H2==h)return;w=W2;h=H2;phone=matchMedia('(max-width:1100px) and (max-aspect-ratio:1/1)').matches;R.setPixelRatio(Math.min(devicePixelRatio,phone?1.75:2,Math.sqrt(6e6/(w*h))));R.setSize(w,h,false);cam.aspect=w/h;const ox=phone?0:-w*.2,oy=phone?h*.2:0;cam.setViewOffset(w,h,ox,oy,w,h);goal();wake()};
 new ResizeObserver(size).observe(cv);addEventListener('scroll',()=>{goal();wake()},{passive:true});
 if(!still&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/w*2-1;my=e.clientY/h*2-1;wake()},{passive:true});
 size();cur=tgt;window.__b={parts,R};
@@ -248,7 +253,7 @@ let w,h,on=true,raf=0,last=0,z=0,t=0;
 const draw=()=>{world.position.z=L/2-z%L;truck.position.x=Math.sin(t*.7)*.05;truck.position.y=Math.sin(t*9)*.008;R.render(S,cam)};
 const tick=n=>{raf=0;const d=Math.min(.05,last?(n-last)/1000:.016);last=n;t+=d;z+=d*4.6;draw();if(on)raf=requestAnimationFrame(tick)};
 const go=()=>{if(on&&!raf&&!still){last=0;raf=requestAnimationFrame(tick)}};
-new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return;const cover=Math.max(w/1280,h/800);R.setPixelRatio(Math.min(devicePixelRatio,w<=760?1.6:1.75));R.setSize(w,h,false);cam.aspect=w/h;const H=h/cover*.02;cam.position.set(0,H/2/Math.tan(12*Math.PI/180)+1,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateProjectionMatrix();truck.position.z=w<=760?-1.9:0;draw();go()}).observe(cv);
+new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return;const cover=Math.max(h/800,Math.min(w/1280,h/620)),ph=matchMedia('(max-width:760px) and (max-aspect-ratio:1/1)').matches;R.setPixelRatio(Math.min(devicePixelRatio,ph?1.6:1.75,Math.sqrt(4.5e6/(w*h))));R.setSize(w,h,false);cam.aspect=w/h;const H=h/cover*.02;cam.position.set(0,H/2/Math.tan(12*Math.PI/180)+1,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateProjectionMatrix();truck.position.z=ph?-1.9:0;draw();go()}).observe(cv);
 new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);window.__h={R};
 }}
 </script>

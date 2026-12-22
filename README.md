@@ -8,3 +8,5 @@ Website for BE-TON, concrete products in Mukhran, Georgia.
 - `icon.svg`: browser tab icon
 
 To change a price, edit the `DATA` list in `index.html`, and the same price in the product sections above it.
+
+Website by [Brantsy Studio](https://studio.brantsy.com).
