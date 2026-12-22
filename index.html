@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BE-TON website</title>
+<meta name="claude:search" content="Website for BE-TON, a concrete products business in Mukhran, Georgia. Opens on a moving top-down view of a truck carrying concrete, then a 3D logo whose blocks turn into a fence, a drainage channel and stacked plinth blocks as you scroll. Has a price list, a fence calculator and a price request to copy. Georgian and English.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wdth,wght@62.5..100,400..900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F5F0;--ink:#1F1F1F;--mid:#5b5a55;--line:#d5d3cb}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans Georgian","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2{font-weight:800;line-height:1.12;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(29px,3.5vw,46px)}h2{font-size:clamp(28px,3.6vw,46px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7d9fb0;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(5vw,16px);background:var(--bg);transition:background .25s,color .25s}header.over{background:none;color:#F7F5EF}header.over .btn{background:#F7F5EF;color:#1F1F1F}
+header svg{height:24px;width:auto;display:block}header>a:first-child{margin-right:auto;color:inherit}
+header .btn{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}@media(max-width:480px){header{gap:4px}header svg{height:20px}header .btn{padding:0 14px}}
+#lang{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.scene{position:relative;z-index:1;height:180vh;height:180svh;pointer-events:none}
+.scene>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:64px max(5vw,16px) 0}
+.scene>div>div{width:min(40%,500px);pointer-events:auto}
+.scene p{margin-top:18px;color:var(--mid);max-width:44ch}
+.scene ul{margin-top:22px;padding:0;list-style:none}.scene li{padding:10px 0;border-top:1px solid var(--line);font-weight:600}
+.scene ul.pr{grid-template-columns:minmax(0,1fr)}.pr li{display:flex;justify-content:space-between;gap:16px}.pr b{white-space:nowrap;font-weight:800}
+.scene .btn{margin-top:28px}
+.scene:last-of-type{height:150vh;height:150svh}
+@media(max-width:760px){.scene>div{align-items:flex-end;padding-bottom:26px}.scene>div>div{width:100%;background:var(--bg);box-shadow:0 0 0 26px var(--bg);clip-path:inset(-14px -26px -26px)}.scene p{margin-top:10px;font-size:16px;line-height:1.45}.scene ul{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.scene li{padding:7px 0;font-size:15px}.scene .btn{margin-top:18px;width:100%}}
+</style>
+<header class="over"><a href="#top" aria-label="BE-TON"><svg role="img" aria-label="BE-TON" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 693.8629179331307 106"><g transform="translate(0 0) scale(0.31003) translate(-482 -173)"><path fill="currentColor" d="M495 173H753A13 13 0 0 1 766 186V253A13 13 0 0 1 753 266H495A13 13 0 0 1 482 253V186A13 13 0 0 1 495 173Z"/><path fill="currentColor" d="M495 291H753A13 13 0 0 1 766 304V371A13 13 0 0 1 753 384H495A13 13 0 0 1 482 371V304A13 13 0 0 1 495 291Z"/><path fill="currentColor" d="M495 409H753A13 13 0 0 1 766 422V489A13 13 0 0 1 753 502H495A13 13 0 0 1 482 489V422A13 13 0 0 1 495 409Z"/></g><g transform="translate(-215.54 -555)"><path fill="currentColor" d="M339.59 657V555H389.43Q408.66 555 418.35 562.29Q428.04 569.57 428.04 581.52Q428.04 589.53 424.11 595.44Q420.17 601.34 413.32 604.54Q406.48 607.75 397.59 607.75L400.36 601.77Q409.97 601.77 417.4 604.91Q424.84 608.04 428.99 614.16Q433.14 620.28 433.14 629.17Q433.14 642.28 422.8 649.64Q412.45 657 392.34 657ZM363.05 639.22H390.59Q399.77 639.22 404.51 636.24Q409.24 633.25 409.24 626.69Q409.24 620.28 404.51 617.15Q399.77 614.01 390.59 614.01H361.3V596.82H386.51Q395.11 596.82 399.7 593.83Q404.29 590.85 404.29 584.73Q404.29 578.75 399.7 575.76Q395.11 572.78 386.51 572.78H363.05Z"/><path fill="currentColor" d="M448.14 657V555H525.22V573.94H471.6V638.06H527.12V657ZM469.85 614.45V596.09H518.96V614.45Z"/><path fill="currentColor" d="M540.12 625.09V606.87H581.36V625.09Z"/><path fill="currentColor" d="M627 657V574.23H594.36V555H683.24V574.23H650.6V657Z"/><path fill="currentColor" d="M744.2 658.75Q732.1 658.75 721.83 654.81Q711.56 650.88 704.05 643.74Q696.55 636.6 692.39 626.98Q688.24 617.37 688.24 606Q688.24 594.63 692.39 585.02Q696.55 575.4 704.12 568.26Q711.7 561.12 721.9 557.19Q732.1 553.25 744.05 553.25Q756.14 553.25 766.27 557.19Q776.4 561.12 783.9 568.26Q791.41 575.4 795.63 584.94Q799.86 594.49 799.86 606Q799.86 617.37 795.63 627.06Q791.41 636.75 783.9 643.81Q776.4 650.88 766.27 654.81Q756.14 658.75 744.2 658.75ZM744.05 638.64Q750.9 638.64 756.65 636.31Q762.41 633.98 766.78 629.61Q771.15 625.23 773.56 619.26Q775.96 613.29 775.96 606Q775.96 598.71 773.56 592.74Q771.15 586.77 766.85 582.39Q762.56 578.02 756.73 575.69Q750.9 573.36 744.05 573.36Q737.2 573.36 731.45 575.69Q725.69 578.02 721.32 582.39Q716.95 586.77 714.54 592.74Q712.14 598.71 712.14 606Q712.14 613.14 714.54 619.19Q716.95 625.23 721.25 629.61Q725.54 633.98 731.37 636.31Q737.2 638.64 744.05 638.64Z"/><path fill="currentColor" d="M814.86 657V555H834.38L894.56 628.44H885.09V555H908.41V657H889.03L828.7 583.56H838.17V657Z"/></g></svg></a><button id="lang" type="button" aria-label="Switch to English">EN</button><a class="btn" href="#prices" data-en="Prices">ფასები</a></header>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main>
+<style>
+.hero{position:relative;z-index:3;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#141516;color:#F7F5EF;--cream:#F7F5EF}
+#road{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.34) 34%,rgba(0,0,0,0) 46%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.3) 100%)}
+.hs{position:absolute;inset:0;display:grid;grid-template-columns:1fr var(--rail) 1fr;grid-template-rows:auto auto 1fr auto;padding:clamp(76px,11vh,104px) max(4vw,16px) clamp(28px,7vh,72px);--cover:max(100vw / 1280,100svh / 800);--rail:calc(var(--cover) * 236)}
+.eye{grid-area:1/1/2/-1;margin:0 0 14px;text-align:center;font-size:clamp(13px,1.9vh,17px);font-weight:600}
+.hs h1{grid-area:2/1/3/-1;margin:0;text-align:center;text-transform:uppercase;font-stretch:62.5%;font-weight:900;font-size:min(9.4vh,12.4vw,104px);line-height:.98;color:var(--cream);text-shadow:0 12px 36px rgba(0,0,0,.6)}
+.hs h1 span{display:block;white-space:nowrap}
+.ft{text-shadow:0 1px 6px rgba(0,0,0,.6)}.ft svg{width:44px;height:44px;display:block;margin-bottom:14px}
+.ft h2{font-size:clamp(20px,2.9vh,28px);font-stretch:75%;text-transform:uppercase;line-height:1.12}.ft p{margin-top:10px;font-size:16px;line-height:1.45;max-width:31ch;color:rgba(255,255,255,.88)}
+.fl{grid-area:4/1/5/2;text-align:right;padding-right:14px}.fl svg,.fl p{margin-left:auto}.fr{grid-area:4/3/5/4;padding-left:14px}
+@media(max-width:760px){.hs{grid-template-columns:1fr 1fr;padding-bottom:26px}.hs h1{font-size:min(8.6vh,13.6vw)}.fl{grid-area:4/1/5/2;padding-right:9px}.fr{grid-area:4/2/5/3;padding-left:9px}.ft svg{width:34px;height:34px;margin-bottom:8px}.ft h2{font-size:17px}.ft p{font-size:14px;line-height:1.4;margin-top:6px}.tint{background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.3) 38%,rgba(0,0,0,0) 50%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.82) 80%,rgba(0,0,0,.88) 100%)}}
+@media(prefers-reduced-motion:no-preference){.eye{animation:riseIn .55s cubic-bezier(.33,.9,.35,1) .15s both}.hs h1 span{animation:lineIn .9s cubic-bezier(.16,1,.3,1) both}.hs h1 span:nth-child(1){animation-delay:.28s}.hs h1 span:nth-child(2){animation-delay:.37s}.hs h1 span:nth-child(3){animation-delay:.46s}.hs h1 span:nth-child(4){animation-delay:.55s}.fl{animation:inL .75s cubic-bezier(.16,1,.3,1) .82s both}.fr{animation:inR .75s cubic-bezier(.16,1,.3,1) .9s both}}
+@keyframes riseIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes lineIn{0%{opacity:0;transform:translateY(.26em);clip-path:inset(100% -30% 0% -30%)}35%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(-80% -30% -100% -30%)}}
+@keyframes inL{from{opacity:0;transform:translate(-12px,8px)}}@keyframes inR{from{opacity:0;transform:translate(12px,8px)}}
+</style>
+<section class="hero" id="top"><canvas id="road" aria-hidden="true"></canvas><div class="tint"></div><div class="hs">
+<p class="eye" data-en="Concrete products, Mukhran">ბეტონის ნაკეთობები, მუხრანი</p>
+<h1><span data-en="Concrete">ბეტონი,</span> <span data-en="that is">რომელიც</span> <span data-en="as tough">თქვენსავით</span> <span data-en="as you">მტკიცეა</span></h1>
+<div class="ft fl"><svg viewBox="0 0 44 44" fill="#F7F5EF" aria-hidden="true"><path d="M3 6h5v34H3zM36 6h5v34h-5zM10 10h24v7H10zM10 19h24v7H10zM10 28h24v7H10z"/></svg><h2 data-en="A complete fence">სრული ღობე</h2><p data-en="Panels, posts and base blocks in one set.">ფილა, ბოძი და საძირე ბლოკი ერთ კომპლექტად.</p></div>
+<div class="ft fr"><svg viewBox="0 0 44 44" fill="#F7F5EF" aria-hidden="true"><path d="M2 10h25v20H2zM29 16h8l5 7v7H29z"/><circle cx="11" cy="33" r="5" stroke="#141516" stroke-width="2"/><circle cx="34" cy="33" r="5" stroke="#141516" stroke-width="2"/></svg><h2 data-en="Delivery and installation">მიტანა და მონტაჟი</h2><p data-en="We bring it to your site and install it.">მოგიტანთ ადგილზე და დავამონტაჟებთ.</p></div>
+</div></section>
+<section class="scene" id="brand"><div><div>
+<h2 data-en="Fences, blocks and channels from one place">ღობე, ბლოკი და არხი ერთი ადგილიდან</h2>
+<p data-en="Choose the parts, see the price and send us the list.">აირჩიეთ ნაკეთობა, ნახეთ ფასი და გამოგვიგზავნეთ სია.</p>
+<a class="btn" href="#prices" data-en="See all prices">ყველა ფასი</a></div></div></section>
+<section class="scene" id="fence"><div><div>
+<h2 data-en="A complete fence from one place">სრული ღობე ერთი ადგილიდან</h2>
+<p data-en="The panel stands on the base block, between two posts.">ფილა საძირე ბლოკზე დგას, ორ ბოძს შორის.</p>
+<ul class="pr"><li><span data-en="Panel, 6.00 × 2.00 m">ფილა, 6.00 × 2.00 მ</span><b>481 ₾</b></li><li><span data-en="Side post, 3.50 m">გვერდის ბოძი, 3.50 მ</span><b>212 ₾</b></li><li><span data-en="Base block, 6.00 m">საძირე ბლოკი, 6.00 მ</span><b>322 ₾</b></li></ul></div></div></section>
+<section class="scene" id="drainage"><div><div>
+<h2 data-en="Give the water a way out">წყალს გზა მიეცით</h2>
+<p data-en="Concrete drainage channels with covers. Water runs below, and you walk on top.">ბეტონის სანიაღვრე არხები სახურავით. წყალი ქვემოთ მიედინება, თქვენ კი ზემოდან გადადიხართ.</p>
+<ul class="pr"><li><span data-en="Channel, 2.00 × 0.40 × 0.50 m">არხი, 2.00 × 0.40 × 0.50 მ</span><b>196 ₾</b></li><li><span data-en="Cover, 2.00 m">სახურავი, 2.00 მ</span><b>146 ₾</b></li></ul></div></div></section>
+<section class="scene" id="blocks"><div><div>
+<h2 data-en="Plinth blocks that hold the weight">ცოკოლის ბლოკი, მტკიცე საფუძველი</h2>
+<p data-en="A heavy block for the base of a wall or fence.">მძიმე ბლოკი კედლის ან ღობის ძირისთვის.</p>
+<ul class="pr"><li><span data-en="Plinth block, 2.40 × 0.40 × 0.60 m">ცოკოლის ბლოკი, 2.40 × 0.40 × 0.60 მ</span><b>244 ₾</b></li></ul></div></div></section>
+<style>
+.solid{position:relative;z-index:2;padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.dark{background:var(--ink);color:var(--bg)}.light{background:var(--bg)}
+.in{max-width:1240px;margin:auto}
+.steps{list-style:none;padding:0;margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{background:var(--bg);color:var(--ink);border-radius:12px;padding:28px 26px 32px}.steps h3{font-size:24px;line-height:1.2}.steps p{margin-top:10px;color:var(--mid)}
+@media(min-width:761px){.steps li:nth-child(2){margin-top:36px}.steps li:nth-child(3){margin-top:72px}}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<style>
+#prices .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+#prices .top p{margin-top:14px;color:var(--mid);max-width:52ch}
+.calc{background:var(--ink);color:var(--bg);border-radius:12px;padding:clamp(20px,3vw,32px)}.calc h3{font-size:22px}
+.calc .row{display:grid;grid-template-columns:minmax(0,260px);gap:12px;margin-top:16px}
+.calc output{display:block;margin:18px 0 4px;font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.1}.calc small{display:block;font-size:15px;color:#cfcdc5;line-height:1.5}
+.calc .btn{background:var(--bg);color:var(--ink);margin-top:18px}
+#list h3{font-size:24px;margin:36px 0 6px}
+.it{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) 110px 148px;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-height:76px;font-size:18px}
+.it span{color:var(--mid)}.it b{font-weight:800;font-size:24px;text-align:right;white-space:nowrap}
+.q{display:flex;justify-content:flex-end;align-items:center;gap:4px}.q button{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-family:inherit;font-size:22px;line-height:1;cursor:pointer}.q i{font-style:normal;font-weight:800;min-width:40px;text-align:center}
+#bar{position:fixed;left:max(16px,env(safe-area-inset-left));right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:6;max-width:620px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 30px rgba(0,0,0,.3)}#bar[hidden],#bar.away{display:none}#bar .btn{background:var(--bg);color:var(--ink);min-height:46px;padding:0 18px}
+@media(max-width:760px){#prices .top{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}.it strong,.it span{grid-column:1}.it b{grid-column:2;grid-row:1}.it .q{grid-column:2;grid-row:2}}
+</style>
+<section class="solid light" id="prices"><div class="in"><div class="top"><div><h2 data-en="Prices">ფასები</h2><p data-en="Prices are in GEL per piece, VAT included. Delivery and installation are calculated separately. Sizes are in meters.">ფასები მითითებულია ლარში, ერთ ცალზე, დღგ-ს ჩათვლით. მიტანა და მონტაჟი ცალკე ითვლება. ზომები მეტრებშია.</p></div>
+<div class="calc"><h3 data-en="How much is my fence?">რა დაჯდება ჩემი ღობე?</h3><div class="row"><label><span data-en="Length, meters">სიგრძე, მეტრი</span><input id="len" type="number" inputmode="decimal" min="1" max="5000" value="30"></label></div><output id="fsum"></output><small id="fdet"></small><button class="btn" id="fadd" type="button" data-en="Add to my list">სიაში დამატება</button></div></div>
+<div id="list"></div></div></section>
+<div id="bar" hidden><span id="barT"></span><a class="btn" href="#contact" data-en="Send request">მოთხოვნა</a></div>
+
+<section class="solid dark" id="how"><div class="in"><h2 data-en="Three steps to a finished job">სამი ნაბიჯი დასრულებულ სამუშაომდე</h2>
+<ol class="steps"><li><h3 data-en="Write to us">მოგვწერეთ</h3><p data-en="Product, length or quantity, and your location.">პროდუქტი, სიგრძე ან რაოდენობა და მისამართი.</p></li>
+<li><h3 data-en="We deliver">მოგიტანთ</h3><p data-en="We bring the order to your site.">შეკვეთას ადგილზე მოგიტანთ.</p></li>
+<li><h3 data-en="We install">დავამონტაჟებთ</h3><p data-en="If you want, our team does the installation too.">თუ გსურთ, მონტაჟსაც ჩვენ გავაკეთებთ.</p></li></ol></div></section>
+<style>
+#contact .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+form{display:grid;gap:18px;margin-top:28px}label{display:grid;gap:7px;font-weight:600;font-size:15px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px}.chk input{width:24px;height:24px;accent-color:var(--ink)}
+.msg{background:#e6e4dc;border-radius:12px;padding:clamp(20px,3vw,36px);align-self:start}.msg h3{font-size:22px}
+#out{margin:16px 0 20px;white-space:pre-line;overflow-wrap:anywhere;font-size:18px}
+.tel{margin-top:26px;padding-top:20px;border-top:1px solid #c4c1b6}.tel b{display:block;font-size:26px}
+.tel small{font-size:14px;color:var(--mid)}
+@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}.msg .btn{width:100%}}
+footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding:48px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}footer svg{height:30px;width:auto;margin-right:auto}footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+</style>
+<section class="solid light" id="contact"><div class="in"><div><h2 data-en="Send your request">გამოგვიგზავნეთ მოთხოვნა</h2>
+<form id="f"><label><span data-en="Village or city">სოფელი ან ქალაქი</span><input id="place" type="text" placeholder="მუხრანი"></label>
+<label><span data-en="Comment">კომენტარი</span><textarea id="note" rows="3"></textarea></label>
+<label class="chk"><input id="deliver" type="checkbox" checked><span data-en="I need delivery">მიტანა მჭირდება</span></label>
+<label class="chk"><input id="install" type="checkbox"><span data-en="I need installation">მონტაჟი მჭირდება</span></label></form></div>
+<div class="msg"><h3 data-en="Your message is ready">თქვენი შეტყობინება მზადაა</h3><p id="out" aria-live="polite"></p>
+<button class="btn" id="copy" type="button" data-en="Copy message">შეტყობინების კოპირება</button>
+<!-- phone: add <div class="tel"><span>დარეკეთ</span><b>+995 ...</b></div> here --></div></div></section>
+</main>
+<footer><div class="in"><svg role="img" aria-label="BE-TON" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 693.8629179331307 106"><g transform="translate(0 0) scale(0.31003) translate(-482 -173)"><path fill="currentColor" d="M495 173H753A13 13 0 0 1 766 186V253A13 13 0 0 1 753 266H495A13 13 0 0 1 482 253V186A13 13 0 0 1 495 173Z"/><path fill="currentColor" d="M495 291H753A13 13 0 0 1 766 304V371A13 13 0 0 1 753 384H495A13 13 0 0 1 482 371V304A13 13 0 0 1 495 291Z"/><path fill="currentColor" d="M495 409H753A13 13 0 0 1 766 422V489A13 13 0 0 1 753 502H495A13 13 0 0 1 482 489V422A13 13 0 0 1 495 409Z"/></g><g transform="translate(-215.54 -555)"><path fill="currentColor" d="M339.59 657V555H389.43Q408.66 555 418.35 562.29Q428.04 569.57 428.04 581.52Q428.04 589.53 424.11 595.44Q420.17 601.34 413.32 604.54Q406.48 607.75 397.59 607.75L400.36 601.77Q409.97 601.77 417.4 604.91Q424.84 608.04 428.99 614.16Q433.14 620.28 433.14 629.17Q433.14 642.28 422.8 649.64Q412.45 657 392.34 657ZM363.05 639.22H390.59Q399.77 639.22 404.51 636.24Q409.24 633.25 409.24 626.69Q409.24 620.28 404.51 617.15Q399.77 614.01 390.59 614.01H361.3V596.82H386.51Q395.11 596.82 399.7 593.83Q404.29 590.85 404.29 584.73Q404.29 578.75 399.7 575.76Q395.11 572.78 386.51 572.78H363.05Z"/><path fill="currentColor" d="M448.14 657V555H525.22V573.94H471.6V638.06H527.12V657ZM469.85 614.45V596.09H518.96V614.45Z"/><path fill="currentColor" d="M540.12 625.09V606.87H581.36V625.09Z"/><path fill="currentColor" d="M627 657V574.23H594.36V555H683.24V574.23H650.6V657Z"/><path fill="currentColor" d="M744.2 658.75Q732.1 658.75 721.83 654.81Q711.56 650.88 704.05 643.74Q696.55 636.6 692.39 626.98Q688.24 617.37 688.24 606Q688.24 594.63 692.39 585.02Q696.55 575.4 704.12 568.26Q711.7 561.12 721.9 557.19Q732.1 553.25 744.05 553.25Q756.14 553.25 766.27 557.19Q776.4 561.12 783.9 568.26Q791.41 575.4 795.63 584.94Q799.86 594.49 799.86 606Q799.86 617.37 795.63 627.06Q791.41 636.75 783.9 643.81Q776.4 650.88 766.27 654.81Q756.14 658.75 744.2 658.75ZM744.05 638.64Q750.9 638.64 756.65 636.31Q762.41 633.98 766.78 629.61Q771.15 625.23 773.56 619.26Q775.96 613.29 775.96 606Q775.96 598.71 773.56 592.74Q771.15 586.77 766.85 582.39Q762.56 578.02 756.73 575.69Q750.9 573.36 744.05 573.36Q737.2 573.36 731.45 575.69Q725.69 578.02 721.32 582.39Q716.95 586.77 714.54 592.74Q712.14 598.71 712.14 606Q712.14 613.14 714.54 619.19Q716.95 625.23 721.25 629.61Q725.54 633.98 731.37 636.31Q737.2 638.64 744.05 638.64Z"/><path fill="currentColor" d="M814.86 657V555H834.38L894.56 628.44H885.09V555H908.41V657H889.03L828.7 583.56H838.17V657Z"/></g></svg><a href="#fence" data-en="Fences">ღობეები</a><a href="#drainage" data-en="Drainage">არხები</a><a href="#blocks" data-en="Blocks">ბლოკები</a><a href="#prices" data-en="Prices">ფასები</a><span data-en="Mukhran, Georgia">მუხრანი, საქართველო</span></div></footer>
+<script>{
+// price list: [group ka, group en, [[name ka, name en, [[size, price], ...]], ...]]
+const DATA=[
+['ღობე','Fence',[['ღობის ფილა','Fence panel',[['6.00 × 2.00 × 0.08',481]]],['გვერდის ბოძი','Side post',[['3.50 × 0.25 × 0.30',212]]],['ფილის საძირე ბლოკი','Panel base block',[['6.00 × 0.30 × 0.30',322]]],['ცოკოლის ბლოკი','Plinth block',[['2.40 × 0.40 × 0.60',244]]]]],
+['სანიაღვრე','Drainage',[['სანიაღვრე არხი','Drainage channel',[['2.00 × 0.40 × 0.50',196]]],['სანიაღვრეს სახურავი','Channel cover',[['2.00 მ სიგრძე',146]]]]]];
+const ROWS=[];DATA.forEach((g,gi)=>g[2].forEach(p=>p[2].forEach(z=>ROWS.push({id:ROWS.length,g:gi,n:[p[0],p[1]],z:z[0],p:z[1]}))));window.ROWS=ROWS;
+const $=i=>document.getElementById(i),els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.ka=e.textContent);
+let L=0,cart={};const T=(a,b)=>L?b:a,gel=n=>(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0})+' ₾',esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const qty=id=>`<div class="q">${cart[id]?`<button type="button" data-d="-1" data-i="${id}" aria-label="${T('მოკლება','Remove one')}">−</button><i>${cart[id]}</i>`:''}<button type="button" data-d="1" data-i="${id}" aria-label="${T('დამატება','Add')}">+</button></div>`;
+const list=()=>{$('list').innerHTML=DATA.map((g,gi)=>`<h3>${esc(g[L])}</h3>`+ROWS.filter(x=>x.g==gi).map(x=>`<div class="it"><strong>${esc(x.n[L])}</strong><span>${esc(L?x.z.replace('მ სიგრძე','m long'):x.z)}</span><b>${gel(x.p)}</b>${qty(x.id)}</div>`).join('')).join('')};
+// fence: one panel and one base block per 6 m section, one more post than sections; plinth blocks are not counted
+const PR=i=>ROWS[i].p,fence=()=>{const n=Math.max(1,Math.ceil((+$('len').value||1)/6-1e-9));return{n,sum:n*(PR(0)+PR(2))+(n+1)*PR(1)}};
+const calc=()=>{const f=fence();$('fsum').textContent=gel(f.sum);$('fdet').textContent=T(`${f.n} ფილა, ${f.n+1} ბოძი, ${f.n} საძირე ბლოკი. სწორი ღობე, 6-მეტრიანი სექციებით. ცოკოლის ბლოკის, მიტანისა და მონტაჟის გარეშე.`,`${f.n} panels, ${f.n+1} posts, ${f.n} base blocks. Straight fence in 6 m sections. Plinth blocks, delivery and installation not included.`)};
+const say=()=>{const k=Object.keys(cart),tot=k.reduce((a,i)=>a+ROWS[i].p*cart[i],0),pl=$('place').value.trim(),no=$('note').value.trim(),y=e=>$(e).checked?T('მჭირდება','yes'):T('არ მჭირდება','no');
+$('out').textContent=[T('გამარჯობა, მაინტერესებს შეკვეთა:','Hello, I would like to order:'),...(k.length?k.map(i=>`${ROWS[i].n[L]}, ${L?ROWS[i].z.replace('მ სიგრძე','m long'):ROWS[i].z}: ${cart[i]} ${T('ცალი','pcs')}, ${gel(ROWS[i].p*cart[i])}`):[T('(აირჩიეთ ნაკეთობები ფასების სიიდან)','(choose products from the price list)')]),k.length&&T('ჯამი: ','Total: ')+gel(tot),pl&&T('მისამართი: ','Location: ')+pl,T('მიტანა: ','Delivery: ')+y('deliver'),T('მონტაჟი: ','Installation: ')+y('install'),no].filter(Boolean).join('\n');
+$('bar').hidden=!k.length;$('barT').textContent=T(`ჯამი: ${gel(tot)}`,`Total: ${gel(tot)}`)};
+const all=()=>{list();calc();say()};
+const lang=()=>{document.documentElement.lang=T('ka','en');els.forEach(e=>e.textContent=e.dataset[T('ka','en')]);$('lang').textContent=T('EN','ქარ');$('lang').setAttribute('aria-label',T('Switch to English','ქართულად'));$('place').placeholder=T('მუხრანი','Mukhran');all()};
+$('lang').onclick=()=>{L=1-L;lang();keep()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,d=b.dataset.d;cart[i]=(cart[i]||0)+ +d;if(cart[i]<1)delete cart[i];const q=b.closest('.q'),n=document.createElement('div');n.innerHTML=qty(i);const w=n.firstChild;q.replaceWith(w);(w.querySelector(`[data-d="${d}"]`)||w.lastChild).focus({preventScroll:true});say();keep()};
+$('len').oninput=()=>{calc();keep()};$('f').oninput=()=>{say();keep()};$('f').onsubmit=e=>e.preventDefault();
+$('fadd').onclick=()=>{const f=fence();cart[0]=f.n;cart[1]=f.n+1;cart[2]=f.n;list();say();keep();$('fadd').textContent=T('დაემატა','Added');setTimeout(()=>$('fadd').textContent=$('fadd').dataset[T('ka','en')],1800)};
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('out').textContent)}catch{ok=0;const r=document.createRange();r.selectNodeContents($('out'));getSelection().removeAllRanges();getSelection().addRange(r)}$('copy').textContent=ok?T('დაკოპირდა','Copied'):T('ტექსტი მონიშნულია','Text selected');setTimeout(()=>$('copy').textContent=$('copy').dataset[T('ka','en')],2000)};
+const F=['len','place','note'],K=['deliver','install'],state=()=>({L,cart6:cart,f:F.map(i=>$(i).value),c:K.map(i=>$(i).checked)});
+const keep=()=>window.claude?.hot?.snapshot?.(state);
+const start=d=>{if(d?.f){L=d.L;cart=d.cart6||{};F.forEach((i,j)=>$(i).value=d.f[j]);K.forEach((i,j)=>$(i).checked=d.c[j])}L?lang():all()};
+all();window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+addEventListener('claude:export',e=>e.detail.setRows('#list',ROWS.map(r=>({Product:r.n[L],Size:r.z,Price:gel(r.p),Quantity:String(cart[r.id]||0)}))));
+new IntersectionObserver(e=>$('bar').classList.toggle('away',e[0].isIntersecting),{rootMargin:'0px 0px -25% 0px'}).observe($('contact'));
+const H=document.querySelector('header'),hd=()=>H.classList.toggle('over',scrollY<innerHeight-70);addEventListener('scroll',hd,{passive:true});hd();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>{
+const LETTERS=["M339.59 657V555H389.43Q408.66 555 418.35 562.29Q428.04 569.57 428.04 581.52Q428.04 589.53 424.11 595.44Q420.17 601.34 413.32 604.54Q406.48 607.75 397.59 607.75L400.36 601.77Q409.97 601.77 417.4 604.91Q424.84 608.04 428.99 614.16Q433.14 620.28 433.14 629.17Q433.14 642.28 422.8 649.64Q412.45 657 392.34 657ZM363.05 639.22H390.59Q399.77 639.22 404.51 636.24Q409.24 633.25 409.24 626.69Q409.24 620.28 404.51 617.15Q399.77 614.01 390.59 614.01H361.3V596.82H386.51Q395.11 596.82 399.7 593.83Q404.29 590.85 404.29 584.73Q404.29 578.75 399.7 575.76Q395.11 572.78 386.51 572.78H363.05Z", "M448.14 657V555H525.22V573.94H471.6V638.06H527.12V657ZM469.85 614.45V596.09H518.96V614.45Z", "M540.12 625.09V606.87H581.36V625.09Z", "M627 657V574.23H594.36V555H683.24V574.23H650.6V657Z", "M744.2 658.75Q732.1 658.75 721.83 654.81Q711.56 650.88 704.05 643.74Q696.55 636.6 692.39 626.98Q688.24 617.37 688.24 606Q688.24 594.63 692.39 585.02Q696.55 575.4 704.12 568.26Q711.7 561.12 721.9 557.19Q732.1 553.25 744.05 553.25Q756.14 553.25 766.27 557.19Q776.4 561.12 783.9 568.26Q791.41 575.4 795.63 584.94Q799.86 594.49 799.86 606Q799.86 617.37 795.63 627.06Q791.41 636.75 783.9 643.81Q776.4 650.88 766.27 654.81Q756.14 658.75 744.2 658.75ZM744.05 638.64Q750.9 638.64 756.65 636.31Q762.41 633.98 766.78 629.61Q771.15 625.23 773.56 619.26Q775.96 613.29 775.96 606Q775.96 598.71 773.56 592.74Q771.15 586.77 766.85 582.39Q762.56 578.02 756.73 575.69Q750.9 573.36 744.05 573.36Q737.2 573.36 731.45 575.69Q725.69 578.02 721.32 582.39Q716.95 586.77 714.54 592.74Q712.14 598.71 712.14 606Q712.14 613.14 714.54 619.19Q716.95 625.23 721.25 629.61Q725.54 633.98 731.37 636.31Q737.2 638.64 744.05 638.64Z", "M814.86 657V555H834.38L894.56 628.44H885.09V555H908.41V657H889.03L828.7 583.56H838.17V657Z"]; // logo outlines, in the logo's own 1248 x 832 space
+const cv=document.getElementById('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
+if(R){
+const T=THREE,scene=new T.Scene(),world=new T.Group(),cam=new T.PerspectiveCamera(26,1,.5,120);scene.add(world);
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+scene.add(new T.HemisphereLight('#ffffff','#b9b6ac',1.9));
+const sun=new T.DirectionalLight('#fff',3.1);sun.position.set(-7,13,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.04;sun.shadow.radius=5;Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,far:40});scene.add(sun);
+// cast-concrete surface: fine grain and a few air holes
+const n=document.createElement('canvas');n.width=n.height=256;{const c=n.getContext('2d'),d=c.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=232+Math.random()*23;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}c.putImageData(d,0,0);c.fillStyle='rgba(90,88,80,.4)';for(let i=0;i<38;i++){c.beginPath();c.arc(Math.random()*256,Math.random()*256,.5+Math.random()*1.3,0,7);c.fill()}}
+const grain=new T.CanvasTexture(n);grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.repeat.set(.5,.5);grain.colorSpace=T.SRGBColorSpace;
+const black=new T.MeshStandardMaterial({color:'#2a2a2a',roughness:.62,map:grain}),grey=new T.MeshStandardMaterial({color:'#c9c7bf',roughness:.95,map:grain}),wet=new T.MeshStandardMaterial({color:'#7d9fb0',roughness:.15});
+const ground=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.2}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const ext=(sh,d,b,seg=3)=>{const g=new T.ExtrudeGeometry(sh,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelOffset:-b,bevelThickness:b,bevelSegments:seg,curveSegments:8});g.translate(0,0,b-d/2);return g};
+const box=(w,h,d,r=.04)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return ext(s,d,Math.min(.04,r))};
+const letter=d=>{const p=new T.ShapePath(),t=d.match(/[A-Z]|-?[\d.]+/g);let i=0,c,x=0,y=0;const N=()=>+t[i++],X=()=>(N()-624)/100,Y=()=>(657-N())/100;
+while(i<t.length){if(/[A-Z]/.test(t[i]))c=t[i++];if(c=='M'){x=X();y=Y();p.moveTo(x,y);c='L'}else if(c=='L'){x=X();y=Y();p.lineTo(x,y)}else if(c=='H'){x=X();p.lineTo(x,y)}else if(c=='V'){y=Y();p.lineTo(x,y)}else if(c=='Q'){const a=X(),b=Y();x=X();y=Y();p.quadraticCurveTo(a,b,x,y)}else if(c=='C'){const a=X(),b=Y(),e=X(),f=Y();x=X();y=Y();p.bezierCurveTo(a,b,e,f,x,y)}}
+return p.toShapes()};
+// every part has one pose per scene: 0 logo, 1 fence, 2 drainage, 3 slabs. null = away
+const parts=[],add=(g,m,k,o=0,intro)=>{const e=new T.Mesh(g,m);e.castShadow=e.receiveShadow=true;world.add(e);const at=k.find(Boolean);parts.push({e,o,intro,k:k.map(q=>q?{p:q[0],s:q[1]||[1,1,1]}:{p:[at[0][0],at[0][1]+7,at[0][2]],s:[.001,.001,.001]})})};
+const B=box(2.84,.93,.9,.13);
+const skin=black.clone(),K0=skin.color.clone(),K1=new T.Color('#b3b1a9');[4.375,3.195,2.015].forEach((y,i)=>add(B,skin,[[[0,y,0]],[[(i-1)*4,.87,0],[1.33,1.43,.13]],[[(i-1)*.97,1.29,0],[.33,.16,1.75]],[[(i-1)*2.38,1.5,0],[.82,.63,.5]]],.12*(2-i),.18*(2-i)));
+LETTERS.forEach((d,i)=>add(ext(letter(d),.5,.03,2),black,[[[0,0,0]],null,null,null],.05*i,.5+.06*i));
+const post=(()=>{const s=new T.Shape();[[-.24,-.24],[.24,-.24],[.24,-.11],[.13,-.11],[.13,.11],[.24,.11],[.24,.24],[-.24,.24],[-.24,.11],[-.13,.11],[-.13,-.11],[-.24,-.11]].forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));const g=ext(s,1.65,.015,1);g.rotateX(-Math.PI/2);return g})(),C=box(3.6,.2,.22);
+[-6,-2,2,6].forEach((x,i)=>{add(post,grey,[null,[[x,.83,0]],null,null],.08+.05*i)});
+[-4,0,4].forEach((x,i)=>add(C,grey,[null,[[x,.1,0]],null,null],.1+.05*i));
+const U=(()=>{const s=new T.Shape();[[-.85,0],[.85,0],[.85,1.2],[.62,1.2],[.55,.25],[-.55,.25],[-.62,1.2],[-.85,1.2]].forEach((q,i)=>i?s.lineTo(...q):s.moveTo(...q));const g=ext(s,2.9,.025,2);g.rotateY(Math.PI/2);return g})(),V=box(.94,.15,1.58),W=new T.BoxGeometry(8.7,.02,1.12);
+[-2.93,0,2.93].forEach((x,i)=>add(U,grey,[null,null,[[x,0,0]],null],.07*i));[-3.9,-2.93,-1.96].forEach((x,i)=>add(V,grey,[null,null,[[x,1.29,0]],null],.1+.05*i));add(W,wet,[null,null,[[0,.42,0]],null],.2);
+const S=box(2.33,.586,.45);for(let y=0;y<2;y++)for(let x=0;x<5-y;x++)add(S,grey,[null,null,null,[[(x-2+y/2)*2.38,.3+y*.6,0]]],.05*x+.12*y);
+// per scene: size to fit, height to look at, turn, camera lift
+const V0=[[6.6,5.6,2.45,-.5,.12],[12.4,3.9,.95,-.6,.26],[9,4.4,.6,-.62,.5],[11.6,3.8,.9,-.6,.3]];
+let w,h,phone,cur=0,tgt=0,px=0,py=0,mx=0,my=0,t0=0,intro=still?9:-1,raf=0,first=true;
+const E=x=>x<0?0:x>1?1:x*x*x*(x*(x*6-15)+10),mix=(a,b,t)=>a+(b-a)*t,drop=x=>{if(x<=0)return 0;if(x>=1)return 1;const a=x<.62?(x/.62)**2:1-.09*Math.sin((x-.62)/.38*Math.PI);return a};
+const secs=[...document.querySelectorAll('.scene')];
+const goal=()=>{let y=scrollY,p=0;for(let i=0;i<3;i++){const s=secs[i],f=(y-s.offsetTop)/s.offsetHeight;if(f>0)p=i+Math.min(1,Math.max(0,(f-.3)/.62))}tgt=still?Math.round(p):p};
+const pose=()=>{const i=Math.min(2,Math.floor(cur)),f=cur-i;skin.color.lerpColors(K0,K1,E(cur*1.4-.2));
+for(const q of parts){const t=E((f-q.o)/.6),a=q.k[i],b=q.k[i+1];let dy=0;if(q.intro!=null&&i==0)dy=(1-drop((intro-q.intro)/.75))*8*(1-t);
+const arc=Math.sin(t*Math.PI)*.5;q.e.position.set(mix(a.p[0],b.p[0],t),mix(a.p[1],b.p[1],t)+dy+arc,mix(a.p[2],b.p[2],t));q.e.scale.set(mix(a.s[0],b.s[0],t),mix(a.s[1],b.s[1],t),mix(a.s[2],b.s[2],t));q.e.visible=q.e.scale.x>.01}
+const t=E(f),m=V0[i].map((v,j)=>mix(v,V0[i+1][j],t)),k=2*Math.tan(cam.fov*Math.PI/360),rw=phone?.94:.56,rh=phone?.45:.78,d=Math.max(m[0]/(k*cam.aspect*rw),m[1]/(k*rh));
+world.rotation.y=m[3]+px*.12;const l=m[4]+py*.05;cam.position.set(0,m[2]+Math.sin(l)*d,Math.cos(l)*d);cam.lookAt(0,m[2],0);R.render(scene,cam)};
+const wake=()=>{if(!raf){t0=0;raf=requestAnimationFrame(tick)}};
+const tick=t=>{raf=0;const dt=Math.min(.05,t0?(t-t0)/1000:.016);t0=t;if(scrollY>secs[3].offsetTop+secs[3].offsetHeight&&!first)return;if(scrollY<innerHeight*.02&&!first&&cur==0)return;first=false;
+if(intro<0&&scrollY>innerHeight*.35)intro=0;if(intro>=0&&intro<3)intro+=dt;const e=still?1:1-Math.exp(-dt*9);cur+=(tgt-cur)*e;px+=(mx-px)*e*.6;py+=(my-py)*e*.6;if(Math.abs(tgt-cur)<.0004)cur=tgt;pose();
+if((intro>=0&&intro<3)||cur!=tgt||Math.abs(mx-px)+Math.abs(my-py)>.002)raf=requestAnimationFrame(tick)};
+const size=()=>{const W2=cv.clientWidth,H2=cv.clientHeight;if(W2==w&&H2==h)return;w=W2;h=H2;phone=w<=760;R.setPixelRatio(Math.min(devicePixelRatio,phone?1.75:2));R.setSize(w,h,false);cam.aspect=w/h;const ox=phone?0:-w*.2,oy=phone?h*.165:-h*.02;cam.setViewOffset(w,h,ox,oy,w,h);goal();wake()};
+new ResizeObserver(size).observe(cv);addEventListener('scroll',()=>{goal();wake()},{passive:true});
+if(!still&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/w*2-1;my=e.clientY/h*2-1;wake()},{passive:true});
+size();cur=tgt;window.__b={parts,R};
+}}</script>
+<script>{
+// opening scene: a truck with BE-TON products seen from above, driving down a road of concrete slabs
+const cv=document.getElementById('road'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){}
+if(R){
+const T=THREE,S=new T.Scene(),cam=new T.PerspectiveCamera(24,1,1,200),L=36;S.background=new T.Color('#141516');
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+S.add(new T.HemisphereLight('#dfe6ee','#2a2826',.75));const sun=new T.DirectionalLight('#ffffff',2.9);sun.position.set(-13,17,-7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,far:60});sun.shadow.normalBias=.05;S.add(sun);
+const tex=(base,vary,dots,rep)=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);for(let i=0;i<dots;i++){const v=rnd();x.fillStyle=v>.5?`rgba(255,255,255,${vary*rnd()})`:`rgba(0,0,0,${vary*2.4*rnd()})`;const px=rnd()*512,py=rnd()*512,r=.6+rnd()*rnd()*4.5;for(const ox of[0,512,-512])for(const oy of[0,512,-512]){if(px+ox<-6||px+ox>518||py+oy<-6||py+oy>518)continue;x.beginPath();x.ellipse(px+ox,py+oy,r,r*(.6+rnd()*.4),rnd()*3,0,7);x.fill()}}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
+const M=(c,r=.9,map)=>new T.MeshStandardMaterial({color:c,roughness:r,map}),con=tex('#e4e4e1',.12,2600,[.5,.5]),lite=M('#cfcfcb',.95,con),mid=M('#9b9b98',.95,con),blk=M('#2b2b2b',.6),cab=M('#e9e7df',.45),glass=M('#0c0e10',.12),steel=M('#3a3b3c',.6);
+const world=new T.Group(),truck=new T.Group();S.add(world,truck);
+const put=(p,m,w,h,d,x,y,z)=>{const e=new T.Mesh(new T.BoxGeometry(w,h,d),m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;p.add(e);return e};
+const gt=tex('#3b3b3c',.13,9000,[10,L/6*2]),gr=new T.Mesh(new T.PlaneGeometry(60,L*2),M('#8b8c90',1,gt));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;world.add(gr);
+const vt=tex('#77767a',.2,7000,[1,L/3]),vg=new T.Mesh(new T.PlaneGeometry(6.4,L*2),M('#9a9a9c',1,vt));vg.rotation.x=-Math.PI/2;vg.position.y=.01;vg.receiveShadow=true;world.add(vg);
+// everything on the ground repeats every L units, so the loop has no seam
+const inst=(g,m,a)=>{const e=new T.InstancedMesh(g,m,a.length*2),o=new T.Object3D(),c=new T.Color();a.forEach((q,i)=>[0,1].forEach(k=>{o.position.set(q.x,q.y,q.z+(k?L:0)-L);o.rotation.set(q.a||0,q.b||0,q.c||0);o.scale.set(...q.s);o.updateMatrix();e.setMatrixAt(i*2+k,o.matrix);e.setColorAt(i*2+k,c.setScalar(q.t||1))}));e.receiveShadow=true;world.add(e);return e};
+const slabs=[];for(let i=0;i<12;i++)for(const x of[-1.12,1.12])slabs.push({x,y:.06,z:i*3+1.5,s:[2.16,.12,2.92],t:.5+rnd()*.13});inst(new T.BoxGeometry(1,1,1),lite,slabs);
+const rk=[];for(let i=0;i<520;i++){const f=rnd(),x=(3.6+f*f*14)*(rnd()>.5?1:-1),r=.05+Math.pow(rnd(),5)*.6*Math.min(1,(Math.abs(x)-3)/3);const z=rnd()*L;if((x<-4.8&&x>-8.2&&z>4.5&&z<13)||(x>5.2&&x<10.2&&z>5.5&&z<28)||(x<-6.8&&x>-12.6&&z>23.6&&z<28))continue;rk.push({x,y:r*.25,z,a:rnd()*6,b:rnd()*6,c:rnd()*6,s:[r,r*.7,r*(.7+rnd()*.5)],t:.5+rnd()*.6})}
+inst(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({color:'#56565a',roughness:1,flatShading:true}),rk).castShadow=true;
+// products laid out beside the road: channels with covers, lego blocks
+const side=[];for(let i=0;i<6;i++){side.push({x:-6.6,y:.3,z:6+i*1.1,s:[1,.6,1.02],t:.62},{x:8.4,y:.4,z:22+(i%3)*1.75,s:[1.6,.8,.8],t:.58});if(i<4)side.push({x:6.5,y:.35,z:8+i*2.1,s:[.5,.7,2],t:.6},{x:-9.6,y:.2,z:25+i*.55,s:[4,.4,.4],t:.6})}inst(new T.BoxGeometry(1,1,1),lite,side).castShadow=true;
+// truck, nose toward the bottom of the screen
+const wheels=(z,w=1.22)=>[-w,w].forEach(x=>put(truck,blk,.3,.7,.95,x,.42,z));
+const bed=(a,b)=>{put(truck,steel,2.42,.2,b-a,0,.95,(a+b)/2);[a+1,a+2.1,b-1].forEach(z=>wheels(z))};
+bed(-3.05,2.55);[-2.35,-1.15,.05,1.25].forEach((z,i)=>{put(truck,i%2?mid:lite,2.16,.62,1.06,0,1.38,z+.35)});
+bed(-10.2,-3.55);[-4.75,-6.85,-8.95].forEach(z=>put(truck,blk,2.2,1.1,1.86,0,1.6,z));bed(-18,-10.7);[-12,-14.4,-16.8].forEach(z=>put(truck,lite,2.1,.7,2.1,0,1.4,z));
+put(truck,steel,.9,.3,1.4,0,.8,2.9);wheels(3.35);wheels(5);
+const rb=(w,d,r)=>{const s=new T.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+const part=(w,d,h,r,m,y,z)=>{const g=new T.ExtrudeGeometry(rb(w,d,r),{depth:h,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2});g.rotateX(-Math.PI/2);const e=new T.Mesh(g,m);e.position.set(0,y,z);e.castShadow=e.receiveShadow=true;truck.add(e)};
+part(2.2,2.5,1.5,.28,cab,.6,4.4);part(1.9,.75,.4,.2,glass,1.72,5.25);part(1.95,1.5,.5,.2,cab,2,4.05);
+[-.36,0,.36].forEach(z=>put(truck,blk,.98,.05,.27,0,2.6,4.02+z)); // the logo on the roof
+[-1.32,1.32].forEach(x=>put(truck,blk,.32,.3,.16,x,1.7,5.2));
+const lamp=new T.MeshBasicMaterial({color:'#fff6df'});[-.78,.78].forEach(x=>put(truck,lamp,.36,.14,.1,x,1,5.72));
+{const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(64,0,4,64,0,250);g.addColorStop(0,'rgba(255,244,214,.75)');g.addColorStop(1,'rgba(255,244,214,0)');x.fillStyle=g;x.beginPath();x.moveTo(50,0);x.lineTo(78,0);x.lineTo(128,256);x.lineTo(0,256);x.fill();const t=new T.CanvasTexture(c);[-.78,.78].forEach(q=>{const e=new T.Mesh(new T.PlaneGeometry(2.4,4.6),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));e.rotation.x=-Math.PI/2;e.position.set(q,.15,8.05);truck.add(e)})}
+let w,h,on=true,raf=0,last=0,z=0,t=0;
+const draw=()=>{world.position.z=L/2-z%L;truck.position.x=Math.sin(t*.7)*.05;truck.position.y=Math.sin(t*9)*.008;R.render(S,cam)};
+const tick=n=>{raf=0;const d=Math.min(.05,last?(n-last)/1000:.016);last=n;t+=d;z+=d*4.6;draw();if(on)raf=requestAnimationFrame(tick)};
+const go=()=>{if(on&&!raf&&!still){last=0;raf=requestAnimationFrame(tick)}};
+new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return;const cover=Math.max(w/1280,h/800);R.setPixelRatio(Math.min(devicePixelRatio,w<=760?1.6:1.75));R.setSize(w,h,false);cam.aspect=w/h;const H=h/cover*.02;cam.position.set(0,H/2/Math.tan(12*Math.PI/180)+1,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateProjectionMatrix();truck.position.z=w<=760?-1.9:0;draw();go()}).observe(cv);
+new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);window.__h={R};
+}}
+</script>
+</body></html>
