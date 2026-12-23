@@ -73,7 +73,7 @@ const drawStats = () => {
 };
 
 // ---- settings
-const FIELDS = ['phone', 'whatsapp', 'address', 'addressEn', 'email', 'facebook', 'instagram', 'tiktok', 'pixel'];
+const FIELDS = ['phone', 'whatsapp', 'address', 'addressEn', 'map', 'email', 'facebook', 'instagram', 'tiktok', 'pixel'];
 const touch = () => { dirty = true; $('save').disabled = false; say(T('შეუნახავი ცვლილებებია', 'You have unsaved changes')); };
 const field = (value, label, type, set, cls) => {
   const i = el('input', { value: value ?? '', placeholder: label, className: cls || '' }); i.setAttribute('aria-label', label);
@@ -94,6 +94,7 @@ const check = () => {
   for (const k of ['phone', 'whatsapp']) { const d = (cfg[k] || '').replace(/\D/g, ''); if (cfg[k] && (d.length < 11 || d.length > 15)) return [$(k), T('ნომერი ჩაწერეთ ქვეყნის კოდით, მაგალითად +995…', 'Write the number with its country code, for example +995…')]; }
   if (cfg.email && !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(cfg.email)) return [$('email'), T('შეამოწმეთ ელფოსტა.', 'Check the email address.')];
   for (const k of ['facebook', 'instagram', 'tiktok']) if (cfg[k] && !new RegExp('^https://([a-z]+\\.)?' + k + '\\.com/.+', 'i').test(cfg[k])) return [$(k), T('ჩასვით სრული ბმული: https://www.', 'Paste the full link: https://www.') + k + '.com/…'];
+  if (cfg.map && !/^https:\/\/([a-z.]+\.)?(google\.com|goo\.gl)\/.+/i.test(cfg.map)) return [$('map'), T('ჩასვით Google Maps-ის ბმული.', 'Paste a Google Maps link.')];
   if (cfg.pixel && !/^\d{5,20}$/.test(cfg.pixel)) return [$('pixel'), T('Pixel ID მხოლოდ ციფრებისგან შედგება.', 'The Pixel ID contains digits only.')];
   const bad = [...document.querySelectorAll('#rows input,#extra input')].find(i => !i.checkValidity());
   if (bad) return [bad, T('შეავსეთ სახელი და სწორი ფასი.', 'Fill in the name and a valid price.')];
