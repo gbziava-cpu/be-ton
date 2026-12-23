@@ -107,6 +107,7 @@ end $$;
 
 -- Who signed in to the admin panel. Copied from Supabase's own list of sessions each time the panel is opened, so it stays after sign-out.
 create table if not exists private.logins (id uuid primary key, email text not null, at timestamptz not null, last timestamptz not null, agent text not null default '', ip text not null default '');
+alter table private.logins enable row level security;
 
 create or replace function public.admin_stats(d int) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare t0 timestamptz; r jsonb;
