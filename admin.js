@@ -49,11 +49,11 @@ const card = o => {
   const del = el('button', { type: 'button', className: 'd', textContent: T('წაშლა', 'Delete'), onclick: async () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = T('ნამდვილად წავშალოთ?', 'Really delete?'); return; } try { await db('orders?id=eq.' + o.id, { method: 'DELETE' }); orders = orders.filter(x => x !== o); } catch (x) { alertLine(why(x)); } drawOrders(); } });
   return el('div', { className: 'or ' + o.status },
     el('div', { className: 't' }, el('b', { textContent: '№' + o.id + ' ' + o.name }), el('span', { textContent: when(o.created_at) }), el('span', { className: 'm', textContent: gel(o.total) })),
-    el('p', { textContent: [o.phone, o.place, o.delivery && T('მიტანა', 'Delivery'), o.install && T('მონტაჟი', 'Installation')].filter(Boolean).join(' · ') }),
+    el('p', { textContent: [o.phone, o.email, o.place, o.delivery && T('მიტანა', 'Delivery'), o.install && T('მონტაჟი', 'Installation')].filter(Boolean).join(' · ') }),
     el('p', { textContent: T('წყარო: ', 'Source: ') + srcName(o.source) + (o.campaign ? ' · ' + o.campaign : '') }),
     el('ul', {}, ...o.items.map(i => el('li', {}, el('span', { textContent: i.name + ', ' + i.size + ' × ' + i.qty }), el('span', { textContent: gel(i.price * i.qty) })))),
     o.note && el('p', { textContent: o.note }),
-    el('div', { className: 'a' }, sel, el('a', { href: 'tel:' + (o.phone.startsWith('+') ? '' : '+') + wa, textContent: T('დარეკვა', 'Call') }), el('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener noreferrer', textContent: 'WhatsApp' }), del));
+    el('div', { className: 'a' }, sel, d && el('a', { href: 'tel:' + (o.phone.startsWith('+') ? '' : '+') + wa, textContent: T('დარეკვა', 'Call') }), d && el('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener noreferrer', textContent: 'WhatsApp' }), o.email && el('a', { href: 'mailto:' + o.email, textContent: T('ელფოსტა', 'Email') }), del));
 };
 const alertLine = t => { $('ol').prepend(el('p', { textContent: t, id: 'err' })); };
 
