@@ -17,7 +17,7 @@ create table if not exists public.settings (
   updated_at timestamptz not null default now()
 );
 create table if not exists public.orders (
-  id bigint generated always as identity (start with 1001) primary key,
+  id bigint generated always as identity (start with 1) primary key,
   created_at timestamptz not null default now(),
   name text not null, phone text not null, place text not null default '',
   delivery boolean not null default false, install boolean not null default false,
