@@ -64,6 +64,80 @@ $$;
 revoke all on function private.clean_source(text), public.log_visit(text) from public;
 grant execute on function public.log_visit(text) to anon, authenticated;
 
+-- One line per visit, for the admin panel: when, source, country, device, pages, time on the site and what was pressed.
+-- No name, no IP address and no lasting visitor id: the id is random and ends with the browser tab. Deleted after 90 days.
+create table if not exists public.hits (
+  sid uuid primary key, at timestamptz not null default now(), last timestamptz not null default now(),
+  source text not null, campaign text not null default '', country text not null default '', lang text not null default '',
+  device text not null, os text not null, browser text not null, secs int not null default 0,
+  pages text[] not null default '{}', did text[] not null default '{}'
+);
+create index if not exists hits_at on public.hits (at desc);
+alter table public.hits enable row level security;
+revoke all on public.hits from anon, authenticated;
+
+create or replace function private.pick(v text, ok text[]) returns text language sql immutable set search_path = '' as $$
+  select case when lower(coalesce(v, '')) = any (ok) then lower(v) else 'other' end;
+$$;
+create or replace function public.track(p jsonb) returns void language plpgsql security definer set search_path = '' as $$
+declare
+  id uuid; pg text := coalesce(p ->> 'page', ''); act text := coalesce(p ->> 'did', ''); s int := 0;
+  land text := upper(coalesce(nullif(current_setting('request.headers', true), '')::jsonb ->> 'cf-ipcountry', ''));
+begin
+  if coalesce(p ->> 'sid', '') !~ '^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$' then return; end if;
+  id := (p ->> 'sid')::uuid;
+  if coalesce(p ->> 'secs', '') ~ '^[0-9]{1,5}$' then s := least((p ->> 'secs')::int, 7200); end if;
+  if pg not in ('/', '/betonis-ghobe/', '/saniaghvre-arkhi/', '/tsokolis-bloki/', '/privacy/') then pg := ''; end if;
+  if act not in ('cart', 'order', 'whatsapp', 'call', 'map', 'email', 'social', 'copy') then act := ''; end if;
+  if land !~ '^[A-Z]{2}$' or land = 'XX' then land := ''; end if;
+  update public.hits h set last = now(), secs = greatest(h.secs, s),
+    pages = case when pg = '' or pg = any (h.pages) then h.pages else h.pages || pg end,
+    did = case when act = '' or act = any (h.did) then h.did else h.did || act end
+    where h.sid = id and h.at > now() - interval '1 day';
+  if found or pg = '' then return; end if;
+  if (select count(*) from public.hits where at > now() - interval '1 hour') >= 3000 then return; end if;
+  insert into public.hits (sid, source, campaign, country, lang, device, os, browser, pages)
+  values (id, private.clean_source(coalesce(p ->> 'source', 'direct')), left(regexp_replace(coalesce(p ->> 'campaign', ''), '[^[:alnum:] _.-]', '', 'g'), 60), land,
+    case when p ->> 'lang' ~ '^[a-z]{2,3}$' then p ->> 'lang' else '' end, private.pick(p ->> 'device', '{phone,tablet,computer}'),
+    private.pick(p ->> 'os', '{ios,android,windows,mac,linux}'), private.pick(p ->> 'browser', '{chrome,safari,firefox,edge,samsung,opera,facebook,instagram,tiktok}'), array[pg])
+  on conflict do nothing;
+  if found then perform public.log_visit(p ->> 'source'); end if;
+  if random() < .02 then delete from public.hits where at < now() - interval '90 days'; end if;
+end $$;
+
+-- Who signed in to the admin panel. Copied from Supabase's own list of sessions each time the panel is opened, so it stays after sign-out.
+create table if not exists private.logins (id uuid primary key, email text not null, at timestamptz not null, last timestamptz not null, agent text not null default '', ip text not null default '');
+
+create or replace function public.admin_stats(d int) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare t0 timestamptz; r jsonb;
+begin
+  if not private.is_admin() then raise exception 'not allowed' using errcode = '42501'; end if;
+  insert into private.logins as l (id, email, at, last, agent, ip)
+    select s.id, coalesce(u.email, ''), s.created_at, coalesce(s.refreshed_at at time zone 'UTC', s.updated_at, s.created_at), left(coalesce(s.user_agent, ''), 300), coalesce(host(s.ip), '')
+    from auth.sessions s join auth.users u on u.id = s.user_id
+    on conflict (id) do update set last = greatest(l.last, excluded.last);
+  t0 := ((now() at time zone 'Asia/Tbilisi')::date - (least(greatest(coalesce(d, 30), 1), 90) - 1))::timestamp at time zone 'Asia/Tbilisi';
+  with h as materialized (select * from public.hits where at >= t0),
+  c as (select 'country' k, country v from h union all select 'device', device from h union all select 'os', os from h union all select 'browser', browser from h
+        union all select 'lang', lang from h union all select 'campaign', campaign from h where campaign <> '' union all select 'hour', extract(hour from at at time zone 'Asia/Tbilisi')::text from h
+        union all select 'page', unnest(pages) from h union all select 'did', unnest(did) from h)
+  select jsonb_build_object(
+    'n', (select count(*) from h), 'since', (select min(at) from public.hits),
+    'now', (select count(*) from public.hits where last > now() - interval '2 minutes'),
+    'secs', (select round(avg(secs)) from h where secs > 0),
+    'by', (select coalesce(jsonb_object_agg(k, l), '{}') from (select k, jsonb_agg(jsonb_build_array(v, n) order by n desc, v) l from (select k, v, count(*) n from c group by k, v) a group by k) b),
+    'recent', (select coalesce(jsonb_agg(to_jsonb(x) - 'sid' order by x.at desc), '[]') from (select * from h order by at desc limit 100) x),
+    'logins', (select coalesce(jsonb_agg(jsonb_build_object('email', l.email, 'at', l.at, 'last', l.last, 'agent', l.agent, 'ip', l.ip,
+        'open', exists (select 1 from auth.sessions s where s.id = l.id), 'admin', exists (select 1 from private.admins a where a.email = lower(l.email))) order by l.at desc), '[]')
+      from (select * from private.logins order by at desc limit 30) l)
+  ) into r;
+  return r;
+end $$;
+revoke all on function private.pick(text, text[]), public.track(jsonb), public.admin_stats(int) from public;
+revoke all on function public.admin_stats(int) from anon;
+grant execute on function public.track(jsonb) to anon, authenticated;
+grant execute on function public.admin_stats(int) to authenticated;
+
 -- The only way to add an order. Names and prices come from the settings, never from the visitor.
 create or replace function public.place_order(p jsonb) returns bigint
 language plpgsql security definer set search_path = '' as $$
