@@ -131,7 +131,7 @@ addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
   $('login').hidden = true;
   try {
     const r = await db('settings?id=eq.1&select=data'); cfg = r[0].data; cfg.extra ||= [];
-    FIELDS.forEach(k => { if (k === 'hours') cfg.hours ??= '9:00–18:00'; $(k).value = cfg[k] || ''; }); drawSettings(); await load();
+    FIELDS.forEach(k => { if (k === 'hours') cfg.hours ??= 'ყოველდღე, 8:00–18:30'; $(k).value = cfg[k] || ''; }); drawSettings(); await load();
     $('tabs').hidden = $('out').hidden = false; go('orders');
   } catch (x) { if (x.status === 400 || x.status === 401) store(null); $('login').hidden = false; $('err').textContent = why(x); }
 })();
