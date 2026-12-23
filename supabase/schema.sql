@@ -115,6 +115,23 @@ revoke all on function private.notify_whatsapp() from public;
 drop trigger if exists order_whatsapp on public.orders;
 create trigger order_whatsapp after insert on public.orders for each row execute function private.notify_whatsapp();
 
+-- Emails each new order to the company address through the Google Apps Script in order-email.gs, which runs in the company's own Gmail account.
+-- Needs the script's web app address in Supabase Vault as order_email_url. Without it, it does nothing.
+create or replace function private.notify_email() returns trigger language plpgsql security definer set search_path = '' as $$
+declare link text;
+begin
+  select max(decrypted_secret) into link from vault.decrypted_secrets where name = 'order_email_url';
+  if link is null or link not like 'https://script.google.com/%' then return new; end if;
+  perform net.http_post(url := trim(link), headers := '{"Content-Type":"application/json"}'::jsonb, body := jsonb_build_object(
+    'id', new.id, 'name', new.name, 'phone', new.phone, 'place', new.place, 'delivery', new.delivery, 'install', new.install, 'note', new.note,
+    'items', new.items, 'total', new.total, 'source', new.source, 'campaign', new.campaign), timeout_milliseconds := 20000);
+  return new;
+exception when others then return new; -- a failed email must never lose an order
+end $$;
+revoke all on function private.notify_email() from public;
+drop trigger if exists order_email on public.orders;
+create trigger order_email after insert on public.orders for each row execute function private.notify_email();
+
 insert into public.settings (id, data) values (1, '{"phone":"","whatsapp":"","pixel":"","extra":[],"products":[
  {"ka":"ღობის ფილა","en":"Fence panel","size":"6.00 × 2.00 × 0.08","price":490},
  {"ka":"გვერდის ბოძი","en":"Side post","size":"3.50 × 0.25 × 0.30","price":220},

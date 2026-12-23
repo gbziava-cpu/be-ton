@@ -11,7 +11,8 @@ Website for BE-TON, concrete products in Mukhran, Georgia.
 - `robots.txt`, `sitemap.xml`: for search engines
 - `admin.html`, `admin.js`: admin panel with email sign-in: orders, where visitors come from, prices, phone, products and Meta Pixel ID
 - `db.js`: public connection details for the Supabase database
-- `supabase/schema.sql`: database tables, access rules and the WhatsApp order alert
+- `supabase/schema.sql`: database tables, access rules, WhatsApp and email order alerts
+- `supabase/order-email.gs`: Google Apps Script in the company Gmail that emails each order
 - `settings.json`: backup prices, used only if the database cannot be reached
 - `icon.svg`: browser tab icon
 
