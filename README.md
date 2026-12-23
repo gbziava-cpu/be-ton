@@ -5,6 +5,9 @@ Website for BE-TON, concrete products in Mukhran, Georgia.
 **Live website: https://betonmukhrani.com/**
 
 - `index.html`: the whole site (Georgian and English, 3D scenes, prices, fence calculator)
+- `betonis-ghobe/`, `saniaghvre-arkhi/`, `tsokolis-bloki/`: product pages for Google; `page.js` keeps their prices the same as the admin panel
+- `privacy/`, `cookies.js`: privacy page, cookies button and consent
+- `robots.txt`, `sitemap.xml`: for search engines
 - `admin.html`, `admin.js`: admin panel with email sign-in: orders, where visitors come from, prices, phone, products and Meta Pixel ID
 - `db.js`: public connection details for the Supabase database
 - `supabase/schema.sql`: database tables, access rules and the WhatsApp order alert
