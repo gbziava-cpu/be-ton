@@ -140,7 +140,7 @@ footer{position:relative;z-index:2;background:var(--ink);color:var(--bg);padding
 </style>
 <section class="solid light" id="contact"><div class="in"><div><h2 data-en="Send your request">გამოგვიგზავნეთ მოთხოვნა</h2>
 <form id="f"><label><span data-en="Name">სახელი</span><input id="who" type="text" autocomplete="name" maxlength="80"></label>
-<label><span data-en="Phone">ტელეფონი</span><input id="mob" type="tel" autocomplete="tel" maxlength="20" placeholder="5XX XX XX XX"></label>
+<label><span data-en="Phone">ტელეფონი</span><input id="mob" type="tel" inputmode="numeric" autocomplete="tel" maxlength="24" placeholder="5XXXXXXXX"></label>
 <input id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;min-height:0;padding:0">
 <label><span data-en="City or village (within 80 km of Tbilisi)">ქალაქი ან სოფელი (თბილისიდან 80 კმ-მდე)</span><select id="place"></select></label>
 <label id="otherL" hidden><span data-en="Name of the village">სოფლის სახელი</span><input id="other" type="text"></label>
@@ -189,6 +189,8 @@ const all=()=>{places();list();calc();say()};
 const lang=()=>{document.documentElement.lang=T('ka','en');els.forEach(e=>e.textContent=e.dataset[T('ka','en')]);$('lang').textContent=T('EN','ქარ');$('lang').setAttribute('aria-label',T('Switch to English','ქართულად'));all()};
 $('lang').onclick=()=>{L=1-L;lang();keep()};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,d=b.dataset.d;cart[i]=(cart[i]||0)+ +d;if(cart[i]<1)delete cart[i];const q=b.closest('.q'),n=document.createElement('div');n.innerHTML=qty(i);const w=n.firstChild;q.replaceWith(w);(w.querySelector(`[data-d="${d}"]`)||w.lastChild).focus({preventScroll:true});say();keep()};
+// digits only, also when the number is pasted or filled in by the phone
+$('mob').oninput=()=>{const m=$('mob'),v=m.value.replace(/\D/g,'').slice(0,15);if(v!=m.value){const c=m.value.slice(0,m.selectionStart??99).replace(/\D/g,'').length;m.value=v;m.setSelectionRange(c,c)}};
 $('len').oninput=()=>{calc();keep()};$('f').oninput=()=>{say();keep()};$('f').onsubmit=e=>e.preventDefault();
 $('fadd').onclick=()=>{const f=fence();cart[0]=f.n;cart[1]=f.n+1;cart[2]=f.n;list();say();keep();$('fadd').textContent=T('დაემატა','Added');setTimeout(()=>$('fadd').textContent=$('fadd').dataset[T('ka','en')],1800)};
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('out').textContent)}catch{ok=0;const r=document.createRange();r.selectNodeContents($('out'));getSelection().removeAllRanges();getSelection().addRange(r)}$('copy').textContent=ok?T('დაკოპირდა','Copied'):T('ტექსტი მონიშნულია','Text selected');setTimeout(()=>$('copy').textContent=$('copy').dataset[T('ka','en')],2000)};
@@ -200,8 +202,8 @@ $('order').onclick=async()=>{const o=$('osay'),k=Object.keys(cart),m=$('mob').va
 if(!k.length)return stop(T('ჯერ აირჩიეთ ნაკეთობები ფასების სიიდან.','First choose products from the price list.'));
 if(!$('who').value.trim())return stop(T('ჩაწერეთ სახელი.','Enter your name.'),$('who'));if(!/^\+?\d{9,15}$/.test(m))return stop(T('ჩაწერეთ ტელეფონის ნომერი.','Enter your phone number.'),$('mob'));
 $('order').disabled=true;o.textContent=T('იგზავნება…','Sending…');
-try{if(!window.DB)throw 0;const id=await DB.call('/rest/v1/rpc/place_order',{method:'POST',ms:15000,body:{p:{name:$('who').value.trim(),phone:m,place:where().slice(0,80),note:$('note').value.trim().slice(0,500),delivery:$('deliver').checked,install:$('install').checked,website:$('website').value,...window.SRC,items:k.map(i=>({i:+i,q:cart[i]}))}}});
-if(window.fbq)fbq('track','Lead');cart={};list();say();keep();o.textContent=T(`მადლობა! შეკვეთა №${id} მიღებულია. მალე დაგიკავშირდებით.`,`Thank you! We received order no. ${id} and will contact you soon.`)}
+try{if(!window.DB)throw 0;await DB.call('/rest/v1/rpc/place_order',{method:'POST',ms:15000,body:{p:{name:$('who').value.trim(),phone:m,place:where().slice(0,80),note:$('note').value.trim().slice(0,500),delivery:$('deliver').checked,install:$('install').checked,website:$('website').value,...window.SRC,items:k.map(i=>({i:+i,q:cart[i]}))}}});
+if(window.fbq)fbq('track','Lead');cart={};list();say();keep();o.textContent=T('მადლობა! შეკვეთა მიღებულია. მალე დაგიკავშირდებით.','Thank you! We received your order and will contact you soon.')}
 catch(e){o.textContent=e?.code=='54000'?T('ძალიან ბევრი შეკვეთაა. სცადეთ მოგვიანებით ან დაგვირეკეთ.','Too many orders. Try later or call us.'):T('ვერ გაიგზავნა. სცადეთ თავიდან ან მოგვწერეთ პირდაპირ.','It was not sent. Try again or message us directly.')}$('order').disabled=false};
 const F=['len','place','note','other'],K=['deliver','install'],state=()=>({L,cart6:cart,f:F.map(i=>$(i).value),c:K.map(i=>$(i).checked)});
 const keep=()=>window.claude?.hot?.snapshot?.(state);
