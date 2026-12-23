@@ -52,7 +52,7 @@ window.CFG=(window.DB=typeof DB=='undefined'?null:DB,(window.DB?DB.call('/rest/v
 <style>
 .hero{position:relative;z-index:3;height:100vh;height:100svh;min-height:300px;overflow:hidden;background:#141516 url(/img/road.webp) 50% 50%/auto calc(max(100svh / 800,min(100vw / 1280,100svh / 620)) * 800) no-repeat;color:#F7F5EF;--cream:#F7F5EF}
 @media(min-aspect-ratio:2/1){.hero{background-size:cover}}@media(max-width:760px) and (max-aspect-ratio:1/1){.hero{background-image:url(/img/road-phone.webp);background-size:auto 100%}}
-#road{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}#road.in{opacity:1}
+#road{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}#road.run{opacity:1}
 .fb{display:block;width:min(100%,560px);height:auto;margin-top:24px}.on .fb{display:none}.wait .scene:nth-child(n+2){visibility:hidden}
 .tint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.34) 34%,rgba(0,0,0,0) 46%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.3) 100%)}
 .hs{position:absolute;inset:0;display:grid;grid-template-columns:1fr var(--rail) 1fr;grid-template-rows:auto auto 1fr auto;padding:max(calc(var(--hh) + 10px),11vh) max(4vw,16px) clamp(28px,7vh,72px);--cover:max(100svh / 800,min(100vw / 1280,100svh / 620));--rail:calc(var(--cover) * 236)}
@@ -220,7 +220,7 @@ const reel=document.getElementById('reel');let ok=false;
 try{const c=document.createElement('canvas'),o={failIfMajorPerformanceCaveat:true},g=c.getContext('webgl2',o)||c.getContext('webgl',o);const i=g?.getExtension('WEBGL_debug_renderer_info');ok=!!g&&!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(i?i.UNMASKED_RENDERER_WEBGL:g.RENDERER)||'');g?.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
 if(ok){reel.classList.add('on','wait');let done=0;
 const add=(src,hash)=>new Promise((y,n)=>{const s=document.createElement('script');s.src=src;if(hash){s.integrity=hash;s.crossOrigin='anonymous'}s.onload=y;s.onerror=n;document.head.append(s)});
-const start=()=>{if(done++)return;add('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O').then(()=>add('/scenes.js')).catch(()=>reel.classList.remove('on','wait'))};
+const start=()=>{if(done++)return;add('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O').then(()=>add('/scenes.js?2')).catch(()=>reel.classList.remove('on','wait'))};
 ['scroll','pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,start,{once:true,passive:true}));
 const idle=()=>'requestIdleCallback'in window?requestIdleCallback(start,{timeout:1200}):setTimeout(start,300);
 document.readyState=='complete'?idle():addEventListener('load',idle)}

@@ -94,6 +94,6 @@ const pace=ms=>{if(ms>400)ms=400;seen++;if(ms>36)slow++;if(ms>250)slow+=7;if(see
 const draw=()=>{world.position.z=L/2-z%L;truck.position.x=Math.sin(t*.7)*.05;truck.position.y=Math.sin(t*9)*.008;R.render(S,cam)};
 const tick=n=>{raf=0;if(last)pace(n-last);const d=Math.min(.05,last?(n-last)/1000:.016);last=n;t+=d;z+=d*4.6;draw();if(on&&!stop)raf=requestAnimationFrame(tick)};
 const go=()=>{if(on&&!raf&&!still&&!stop){last=0;raf=requestAnimationFrame(tick)}};
-new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return;const cover=Math.max(h/800,Math.min(w/1280,h/620)),ph=matchMedia('(max-width:760px) and (max-aspect-ratio:1/1)').matches;ratio();R.setSize(w,h,false);cam.aspect=w/h;const H=h/cover*.02;cam.position.set(0,H/2/Math.tan(12*Math.PI/180)+1,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateProjectionMatrix();truck.position.z=ph?-1.9:0;draw();cv.classList.add('in');go()}).observe(cv);
+new ResizeObserver(()=>{w=cv.clientWidth;h=cv.clientHeight;if(!w||!h)return;const cover=Math.max(h/800,Math.min(w/1280,h/620)),ph=matchMedia('(max-width:760px) and (max-aspect-ratio:1/1)').matches;ratio();R.setSize(w,h,false);cam.aspect=w/h;const H=h/cover*.02;cam.position.set(0,H/2/Math.tan(12*Math.PI/180)+1,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateProjectionMatrix();truck.position.z=ph?-1.9:0;draw();cv.classList.add('run');go()}).observe(cv);
 new IntersectionObserver(e=>{on=e[0].isIntersecting;go()}).observe(cv);window.__h={R};
 }}
