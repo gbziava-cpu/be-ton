@@ -8,6 +8,7 @@ window.CFG?.then(c => {
   if (c.whatsapp !== undefined) put('whatsapp', digits(c.whatsapp) && 'WhatsApp', 'https://wa.me/' + digits(c.whatsapp));
   if (c.email !== undefined) put('email', /^[^\s@<>"]+@[^\s@<>"]+$/.test(c.email) ? c.email : '', 'mailto:' + c.email);
   if (c.address) all('address').forEach(e => { e.dataset.ka = c.address; e.dataset.en = c.addressEn || c.address; e.textContent = en ? e.dataset.en : e.dataset.ka; });
+  if (c.hours !== undefined) all('hours').forEach(e => { e.textContent = c.hours; e.parentElement.hidden = !c.hours; });
   if (c.map !== undefined) { const u = web(c.map, 'google.com') || web(c.map, 'goo.gl'); put('map', u && 'map', u); }
   for (const k of ['facebook', 'instagram', 'tiktok']) if (c[k] !== undefined) { const u = web(c[k], k + '.com'); put(k, u && k, u); }
 });

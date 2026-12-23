@@ -73,7 +73,7 @@ const drawStats = () => {
 };
 
 // ---- settings
-const FIELDS = ['phone', 'whatsapp', 'address', 'addressEn', 'map', 'email', 'facebook', 'instagram', 'tiktok', 'pixel'];
+const FIELDS = ['phone', 'whatsapp', 'address', 'addressEn', 'hours', 'map', 'email', 'facebook', 'instagram', 'tiktok', 'pixel'];
 const touch = () => { dirty = true; $('save').disabled = false; say(T('შეუნახავი ცვლილებებია', 'You have unsaved changes')); };
 const field = (value, label, type, set, cls) => {
   const i = el('input', { value: value ?? '', placeholder: label, className: cls || '' }); i.setAttribute('aria-label', label);
@@ -131,7 +131,7 @@ addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
   $('login').hidden = true;
   try {
     const r = await db('settings?id=eq.1&select=data'); cfg = r[0].data; cfg.extra ||= [];
-    FIELDS.forEach(k => $(k).value = cfg[k] || ''); drawSettings(); await load();
+    FIELDS.forEach(k => { if (k === 'hours') cfg.hours ??= '9:00–18:00'; $(k).value = cfg[k] || ''; }); drawSettings(); await load();
     $('tabs').hidden = $('out').hidden = false; go('orders');
   } catch (x) { if (x.status === 400 || x.status === 401) store(null); $('login').hidden = false; $('err').textContent = why(x); }
 })();
