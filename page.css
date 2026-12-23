@@ -1,3 +1,6 @@
+@font-face{font-family:"Noto Sans Georgian";font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(/font/ka.woff2) format("woff2");unicode-range:U+589,U+10D0-10FF,U+1C90-1CBF}
+@font-face{font-family:"Noto Sans Georgian";font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(/font/en.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2010-2026,U+2030-203A,U+2116,U+2190-2193,U+2212}
+@font-face{font-family:"Noto Sans Georgian";font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;src:url(/font/gel.woff2) format("woff2");unicode-range:U+20BE}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#F6F5F0;color:#1F1F1F;font:17px/1.6 "Noto Sans Georgian","Helvetica Neue",Arial,sans-serif}
 .w{width:min(1080px,100% - 2*max(5vw,16px));margin:auto}
