@@ -1,7 +1,13 @@
 {
-  "phone": "",
-  "whatsapp": "",
+  "phone": "+995 511 53 55 33",
+  "whatsapp": "+995 511 53 55 33",
   "pixel": "",
+  "address": "სოფელი მუხრანი, მცხეთის მუნიციპალიტეტი, საქართველო",
+  "addressEn": "Mukhrani village, Mtskheta Municipality, Georgia",
+  "email": "beton.mukhrani@gmail.com",
+  "facebook": "https://www.facebook.com/profile.php?id=61597664998422",
+  "instagram": "https://www.instagram.com/beton.mukhrani/",
+  "tiktok": "https://www.tiktok.com/@beton.mukhrani",
   "products": [
     { "size": "6.00 × 2.00 × 0.08", "price": 490 },
     { "size": "3.50 × 0.25 × 0.30", "price": 220 },

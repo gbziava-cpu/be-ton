@@ -73,6 +73,7 @@ const drawStats = () => {
 };
 
 // ---- settings
+const FIELDS = ['phone', 'whatsapp', 'address', 'addressEn', 'email', 'facebook', 'instagram', 'tiktok', 'pixel'];
 const touch = () => { dirty = true; $('save').disabled = false; say(T('შეუნახავი ცვლილებებია', 'You have unsaved changes')); };
 const field = (value, label, type, set, cls) => {
   const i = el('input', { value: value ?? '', placeholder: label, className: cls || '' }); i.setAttribute('aria-label', label);
@@ -88,9 +89,11 @@ const drawSettings = () => {
     return el('div', { className: 'row ex' }, ka, field(x.en, T('სახელი ინგლისურად', 'Name in English'), '', v => x.en = v, 'w'), field(x.size, T('ზომა', 'Size'), '', v => x.size = v), field(x.price || '', T('ფასი', 'Price'), 'price', v => x.price = v), b);
   }));
 };
-['phone', 'whatsapp', 'pixel'].forEach(k => $(k).oninput = () => { cfg[k] = $(k).value.trim(); touch(); });
+FIELDS.forEach(k => $(k).oninput = () => { cfg[k] = $(k).value.trim(); touch(); });
 const check = () => {
   for (const k of ['phone', 'whatsapp']) { const d = (cfg[k] || '').replace(/\D/g, ''); if (cfg[k] && (d.length < 11 || d.length > 15)) return [$(k), T('ნომერი ჩაწერეთ ქვეყნის კოდით, მაგალითად +995…', 'Write the number with its country code, for example +995…')]; }
+  if (cfg.email && !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(cfg.email)) return [$('email'), T('შეამოწმეთ ელფოსტა.', 'Check the email address.')];
+  for (const k of ['facebook', 'instagram', 'tiktok']) if (cfg[k] && !new RegExp('^https://([a-z]+\\.)?' + k + '\\.com/.+', 'i').test(cfg[k])) return [$(k), T('ჩასვით სრული ბმული: https://www.', 'Paste the full link: https://www.') + k + '.com/…'];
   if (cfg.pixel && !/^\d{5,20}$/.test(cfg.pixel)) return [$('pixel'), T('Pixel ID მხოლოდ ციფრებისგან შედგება.', 'The Pixel ID contains digits only.')];
   const bad = [...document.querySelectorAll('#rows input,#extra input')].find(i => !i.checkValidity());
   if (bad) return [bad, T('შეავსეთ სახელი და სწორი ფასი.', 'Fill in the name and a valid price.')];
@@ -127,7 +130,7 @@ addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
   $('login').hidden = true;
   try {
     const r = await db('settings?id=eq.1&select=data'); cfg = r[0].data; cfg.extra ||= [];
-    ['phone', 'whatsapp', 'pixel'].forEach(k => $(k).value = cfg[k] || ''); drawSettings(); await load();
+    FIELDS.forEach(k => $(k).value = cfg[k] || ''); drawSettings(); await load();
     $('tabs').hidden = $('out').hidden = false; go('orders');
   } catch (x) { if (x.status === 400 || x.status === 401) store(null); $('login').hidden = false; $('err').textContent = why(x); }
 })();
