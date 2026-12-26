@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://betonmukhrani.com/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://betonmukhrani.com/betonis-ghobe/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://betonmukhrani.com/saniaghvre-arkhi/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://betonmukhrani.com/tsokolis-bloki/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://betonmukhrani.com/privacy/</loc><lastmod>2026-12-23</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://betonmukhrani.com/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://betonmukhrani.com/img/be-ton.jpg</image:loc></image:image><image:image><image:loc>https://betonmukhrani.com/img/betonis-ghobe.webp</image:loc></image:image><image:image><image:loc>https://betonmukhrani.com/img/saniaghvre-arkhi.webp</image:loc></image:image><image:image><image:loc>https://betonmukhrani.com/img/tsokolis-bloki.webp</image:loc></image:image></url>
+<url><loc>https://betonmukhrani.com/betonis-ghobe/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://betonmukhrani.com/img/betonis-ghobe.webp</image:loc></image:image><image:image><image:loc>https://betonmukhrani.com/img/be-ton-betonis-ghobe.jpg</image:loc></image:image></url>
+<url><loc>https://betonmukhrani.com/saniaghvre-arkhi/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://betonmukhrani.com/img/saniaghvre-arkhi.webp</image:loc></image:image><image:image><image:loc>https://betonmukhrani.com/img/be-ton-saniaghvre-arkhi.jpg</image:loc></image:image></url>
+<url><loc>https://betonmukhrani.com/tsokolis-bloki/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://betonmukhrani.com/img/tsokolis-bloki.webp</image:loc></image:image><image:image><image:loc>https://betonmukhrani.com/img/be-ton-tsokolis-bloki.jpg</image:loc></image:image></url>
+<url><loc>https://betonmukhrani.com/privacy/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

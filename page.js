@@ -10,6 +10,9 @@ CFG.then(c => {
   // fence: one panel and one base block per 6 m, one more post than sections. channel: 2 m pieces with covers. blocks: price each
   const sum = { fence: n => n * (p(0) + p(2)) + (n + 1) * p(1), channel: n => n * p(4), covered: n => n * (p(4) + p(5)), block: n => n * p(3) };
   all('[data-sum]').forEach(e => { const [k, n] = e.dataset.sum.split(':'); e.textContent = gel(sum[k](+n)); });
+  // price of one metre: total of n sets divided by the length
+  all('[data-per]').forEach(e => { const [k, n, m] = e.dataset.per.split(':'); e.textContent = gel(Math.round(sum[k](+n) / +m)); });
+  all('[data-cm]').forEach(e => { const z = String(P[+e.dataset.cm].size || '').split('×').map(Number); if (z.length === 3 && z.every(x => x > 0)) e.textContent = z.map(x => Math.round(x * 100)).join(' × '); });
   const l = document.getElementById('ld'); if (!l) return; const j = JSON.parse(l.textContent);
   j['@graph'].forEach(x => { if (x['@type'] === 'Product') x.offers.price = p(+x.sku); }); l.textContent = JSON.stringify(j);
 });
